@@ -1304,36 +1304,6 @@ export default function AccountingSuiteLanding() {
 
         <CoreScene />
 
-        {/* ------------------------------------------------------ product */}
-        <section className="sb-sec" id="platform">
-          <div className="sb-wrap">
-            <div className="sb-head">
-              <div className="sb-dz" data-dz>
-                <TypeLabel text="The product" />
-                <h2 className="sb-h2">One accounting core. Every app around it.</h2>
-              </div>
-              <p className="sb-b1 sb-dz" data-dz style={{ transitionDelay: '.1s' }}>
-                Keep accounting in SquadBooks and add the specialist tools your business actually
-                needs. Each app posts back into the same ledger.
-              </p>
-            </div>
-
-            <div className="sb-feats">
-              {FEATURES.map((f, i) => (
-                <article className="sb-feat sb-dz" data-dz key={f.key} style={{ transitionDelay: `${i * 0.06}s` }}>
-                  <div className="sb-feat-visual">
-                    <FeatureVisual kind={f.key} />
-                  </div>
-                  <div className="sb-feat-copy">
-                    <h3>{f.title}</h3>
-                    <p>{f.body}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* -------------------------------------------------------- ledger */}
         <section className="sb-sec sb-lf-sec" id="ledger">
           <div className="sb-wrap">
@@ -1507,6 +1477,36 @@ export default function AccountingSuiteLanding() {
                   <p>Connect it once — entries land in the ledger.</p>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ------------------------------------------------------ product */}
+        <section className="sb-sec" id="platform">
+          <div className="sb-wrap">
+            <div className="sb-head">
+              <div className="sb-dz" data-dz>
+                <TypeLabel text="The product" />
+                <h2 className="sb-h2">One accounting core. Every app around it.</h2>
+              </div>
+              <p className="sb-b1 sb-dz" data-dz style={{ transitionDelay: '.1s' }}>
+                Keep accounting in SquadBooks and add the specialist tools your business actually
+                needs. Each app posts back into the same ledger.
+              </p>
+            </div>
+
+            <div className="sb-feats">
+              {FEATURES.map((f, i) => (
+                <article className="sb-feat sb-dz" data-dz key={f.key} style={{ transitionDelay: `${i * 0.06}s` }}>
+                  <div className="sb-feat-visual">
+                    <FeatureVisual kind={f.key} />
+                  </div>
+                  <div className="sb-feat-copy">
+                    <h3>{f.title}</h3>
+                    <p>{f.body}</p>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
