@@ -252,6 +252,14 @@ const APPS = {
   },
 }
 
+const GROUP_ICONS = {
+  cash: 'receipt',
+  inventory: 'layers',
+  customers: 'users',
+  people: 'clock',
+  ai: 'spark',
+}
+
 const GROUPS = [
   {
     id: 'cash',
@@ -1302,130 +1310,157 @@ export default function AccountingSuiteLanding() {
           </div>
         </section>
 
-        {/* --------------------------------------------------------- apps */}
-        <section className="sb-sec sb-sec-dim" id="apps">
+        {/* --------------------------------------------------- choose work */}
+        <section className="sb-sec sb-work-sec" id="apps">
           <div className="sb-wrap">
-            <div className="sb-head">
-              <div className="sb-dz" data-dz>
+            <div className="sb-work sb-dz" data-dz>
+              <div className="sb-work-left">
                 <TypeLabel text="Build your setup" />
                 <h2 className="sb-h2">Choose the work that needs help.</h2>
-              </div>
-              <p className="sb-b1 sb-dz" data-dz style={{ transitionDelay: '.1s' }}>
-                Accounting stays in SquadBooks. Pick a specialist area to see the app, what it does
-                and how it connects. Availability is confirmed during setup; planned work is
-                labelled.
-              </p>
-            </div>
-
-            <div className="sb-tabs" role="tablist" aria-label="App categories">
-              {GROUPS.map((g) => (
-                <button
-                  type="button"
-                  role="tab"
-                  id={`tab-${g.id}`}
-                  aria-selected={group === g.id}
-                  aria-controls={`panel-${g.id}`}
-                  className={`sb-tab${group === g.id ? ' on' : ''}`}
-                  key={g.id}
-                  onClick={() => setGroup(g.id)}
-                >
-                  <span>{g.n}</span>
-                  {g.label}
-                </button>
-              ))}
-            </div>
-
-            <div
-              className="sb-setup"
-              role="tabpanel"
-              id={`panel-${active.id}`}
-              aria-labelledby={`tab-${active.id}`}
-              key={active.id}
-            >
-              <div className="sb-setup-visual">
-                <div className="sb-flow">
-                  <div className="sb-flow-head">
-                    <span>Your workflow / {active.id}</span>
-                    <small>Illustrative</small>
-                  </div>
-                  <div className="sb-flow-body">
-                    {active.flow.map(([label, owner], i) => (
-                      <div className="sb-flow-step" style={{ '--i': i }} key={label}>
-                        <span className="sb-flow-num">{`0${i + 1}`}</span>
-                        <div>
-                          <small>{owner}</small>
-                          <b>{label}</b>
-                        </div>
-                        {i < active.flow.length - 1 && <span className="sb-flow-arrow" aria-hidden="true" />}
-                      </div>
-                    ))}
-                  </div>
-                  <div className="sb-flow-foot">
-                    <span className="sb-sync">
-                      <i />
-                      Posts to SquadBooks
-                    </span>
-                    <span>{active.n} / {active.label}</span>
-                  </div>
-                </div>
-                <p className="sb-flow-note">
-                  A view of the setup. Connection availability varies by app.
+                <p className="sb-b1 sb-work-lede">
+                  Accounting stays in SquadBooks. Pick the area that needs help and add the app that
+                  handles it — only the ones your business actually uses.
                 </p>
-              </div>
 
-              <div className="sb-setup-copy">
-                <h3 className="sb-h3">{active.title}</h3>
-                <p className="sb-b1">{active.intro}</p>
-                <div className="sb-applist">
-                  {active.apps.map((id) => {
-                    const app = APPS[id]
+                <div className="sb-work-menu" role="tablist" aria-label="App categories">
+                  {GROUPS.map((g) => {
+                    const on = group === g.id
                     return (
-                      <article className="sb-approw" key={app.name}>
-                        <span className={`sb-approw-ico is-${app.state}`}>
-                          <Ico name={app.icon} size={17} />
+                      <button
+                        type="button"
+                        role="tab"
+                        id={`tab-${g.id}`}
+                        key={g.id}
+                        aria-selected={on}
+                        aria-controls={`panel-${g.id}`}
+                        className={`sb-work-tab${on ? ' on' : ''}`}
+                        onClick={() => setGroup(g.id)}
+                      >
+                        <span className="sb-work-tab-ico">
+                          <Ico name={GROUP_ICONS[g.id]} size={17} />
                         </span>
-                        <div className="sb-approw-body">
-                          <div className="sb-approw-top">
-                            <h4>{app.name}</h4>
-                            <Status state={app.state}>{app.status}</Status>
-                          </div>
-                          <p>{app.desc}</p>
-                          <div className="sb-approw-meta">
-                            <PlatformChips app={app} />
-                            <div className="sb-approw-links">
-                              {(app.demo || []).map(([label, href]) => (
-                                <a href={href} target="_blank" rel="noreferrer" key={href}>
-                                  {label}
-                                  <Ico name="arrow" size={13} />
-                                </a>
-                              ))}
-                              <a
-                                href={app.url}
-                                {...(app.url.startsWith('http') ? { target: '_blank', rel: 'noreferrer' } : {})}
-                              >
-                                {app.linkLabel || 'Explore app'}
-                                <Ico name="arrow" size={13} />
-                              </a>
-                            </div>
-                          </div>
-                          {app.note ? <p className="sb-approw-note">{app.note}</p> : null}
-                        </div>
-                      </article>
+                        <span className="sb-work-tab-body">
+                          <b>{g.label}</b>
+                          {on ? <span className="sb-work-tab-intro">{g.intro}</span> : null}
+                        </span>
+                        <span className="sb-work-tab-count">
+                          {g.apps.length} {g.apps.length === 1 ? 'app' : 'apps'}
+                        </span>
+                      </button>
                     )
                   })}
                 </div>
-                <div className="sb-conn">
-                  <div className="sb-conn-top">
-                    <span className="sb-conn-chip">SquadBooks</span>
-                    <span className="sb-conn-arrow" aria-hidden="true">
-                      ↔
+              </div>
+
+              <div className="sb-work-right">
+                <div
+                  className="sb-work-win"
+                  role="tabpanel"
+                  id={`panel-${active.id}`}
+                  aria-labelledby={`tab-${active.id}`}
+                  key={active.id}
+                >
+                  <div className="sb-work-bar">
+                    <span className="sb-work-crumb">
+                      <span className="sb-work-mark" aria-hidden="true">
+                        B.
+                      </span>
+                      SquadBooks <span className="sb-work-sep">/</span>
+                      <span className="sb-work-crumb-rest">Connected apps</span>
                     </span>
-                    <span className="sb-conn-chip">{active.label}</span>
+                    <span className="sb-work-state">Preview</span>
                   </div>
-                  <p>
-                    SquadBooks holds your accounting. These apps handle the specialist work around
-                    it — ask us about the supported connection for your setup.
-                  </p>
+
+                  <div className="sb-work-inner">
+                    <div className="sb-work-top">
+                      <div>
+                        <span className="sb-work-eyebrow">
+                          {active.n} / {active.label}
+                        </span>
+                        <h3>{active.title}</h3>
+                      </div>
+                      <span className="sb-work-search">
+                        <Ico name="search" size={12} />
+                        Search apps
+                        <kbd>⌘K</kbd>
+                      </span>
+                    </div>
+
+                    <ul className="sb-work-apps">
+                      {active.apps.map((id) => {
+                        const app = APPS[id]
+                        return (
+                          <li className="sb-work-app" key={app.name}>
+                            <span className={`sb-work-app-ico is-${app.state}`}>
+                              <Ico name={app.icon} size={16} />
+                            </span>
+                            <div className="sb-work-app-copy">
+                              <div className="sb-work-app-top">
+                                <b>{app.name}</b>
+                                <Status state={app.state}>{app.status}</Status>
+                              </div>
+                              <p>{app.desc}</p>
+                              <div className="sb-work-app-meta">
+                                <PlatformChips app={app} />
+                                <span className="sb-work-links">
+                                  {(app.demo || []).map(([label, href]) => (
+                                    <a href={href} target="_blank" rel="noreferrer" key={href}>
+                                      {label}
+                                    </a>
+                                  ))}
+                                  <a
+                                    href={app.url}
+                                    {...(app.url.startsWith('http')
+                                      ? { target: '_blank', rel: 'noreferrer' }
+                                      : {})}
+                                  >
+                                    {app.linkLabel || 'Explore app'}
+                                    <Ico name="arrow" size={12} />
+                                  </a>
+                                </span>
+                              </div>
+                              {app.note ? <p className="sb-work-app-note">{app.note}</p> : null}
+                            </div>
+                          </li>
+                        )
+                      })}
+                    </ul>
+
+                    <div className="sb-work-flow">
+                      <span className="sb-work-flow-label">How it runs</span>
+                      <ol>
+                        {active.flow.map(([label, owner], i) => (
+                          <li key={label}>
+                            <span className="sb-work-flow-n">{`0${i + 1}`}</span>
+                            <span className="sb-work-flow-t">
+                              <b>{label}</b>
+                              <small>{owner}</small>
+                            </span>
+                            {i < active.flow.length - 1 ? (
+                              <span className="sb-work-flow-arrow" aria-hidden="true">
+                                →
+                              </span>
+                            ) : null}
+                          </li>
+                        ))}
+                      </ol>
+                    </div>
+
+                    <div className="sb-work-foot">
+                      <span className="sb-sync">
+                        <i />
+                        Posts to SquadBooks
+                      </span>
+                      <span>Connection confirmed during setup</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="sb-work-bubble">
+                  <span className="sb-work-bot" aria-hidden="true">
+                    <Ico name="spark" size={14} />
+                  </span>
+                  <p>Connect it once — entries land in the ledger.</p>
                 </div>
               </div>
             </div>
