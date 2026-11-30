@@ -346,7 +346,12 @@ function AppWindow({ innerRef }) {
   ]
 
   return (
-    <div className="sq-win-wrap" ref={innerRef}>
+    <div
+      className="sq-win-wrap"
+      ref={innerRef}
+      role="img"
+      aria-label="Illustration of a SquadSuite workspace showing SquadHub, SquadBooks and Squad Payroll at a glance"
+    >
       <div className="sq-win sq-app-shell">
         <aside className="sq-app-side" aria-hidden="true">
           <div className="sq-app-brand">
@@ -921,7 +926,7 @@ export default function SquadSuiteLanding() {
                   key={app.id}
                   style={{ transitionDelay: `${i * 0.06}s` }}
                 >
-                  <div className="sq-app-visual">
+                  <div className="sq-app-visual" aria-hidden="true">
                     <AppVisual id={app.id} />
                   </div>
                   <div className="sq-app-copy">
