@@ -397,11 +397,11 @@ const GLANCE = [
 // Source → ledger diagram. The canvas is a fixed 1200×660 box so the HTML
 // cards (positioned in %) always sit exactly on the SVG path anchors.
 const FLOW_SOURCES = [
-  { id: 'cashbook', name: 'Squad Cashbook', meta: 'Cash & expenses', icon: 'receipt', state: 'live', top: '6.06%' },
-  { id: 'inventory', name: 'SquadBooks Inventory', meta: 'Products & stock', icon: 'layers', state: 'soon', top: '23.94%' },
-  { id: 'crm', name: 'Squad CRM', meta: 'Customers & invoices', icon: 'users', state: 'plan', top: '41.82%' },
-  { id: 'payroll', name: 'Squad Payroll', meta: 'Attendance & payroll', icon: 'clock', state: 'live', top: '59.7%' },
-  { id: 'bots', name: 'Squad Bots', meta: 'AI accountant', icon: 'spark', state: 'plan', top: '77.58%' },
+  { id: 'cashbook', name: 'Squad Cashbook', short: 'Cashbook', meta: 'Cash & expenses', metaShort: 'Expenses', icon: 'receipt', state: 'live', top: '6.06%' },
+  { id: 'inventory', name: 'SquadBooks Inventory', short: 'Inventory', meta: 'Products & stock', metaShort: 'Stock', icon: 'layers', state: 'soon', top: '23.94%' },
+  { id: 'crm', name: 'Squad CRM', short: 'CRM', meta: 'Customers & invoices', metaShort: 'Customers', icon: 'users', state: 'plan', top: '41.82%' },
+  { id: 'payroll', name: 'Squad Payroll', short: 'Payroll', meta: 'Attendance & payroll', metaShort: 'Attendance', icon: 'clock', state: 'live', top: '59.7%' },
+  { id: 'bots', name: 'Squad Bots', short: 'Bots', meta: 'AI accountant', metaShort: 'AI', icon: 'spark', state: 'plan', top: '77.58%' },
 ]
 
 const FLOW_PATHS = [
@@ -412,11 +412,21 @@ const FLOW_PATHS = [
   'M396 554 C 560 554 612 420 780 375',
 ]
 
+// Compact layout (phones): fixed 48x310 connector plate, so the curves and
+// travelling dots keep their geometry while only the card widths flex.
+const FLOW_COMPACT_PATHS = [
+  'M0 27 C 30 27 30 70 60 70',
+  'M0 91 C 30 91 30 110 60 110',
+  'M0 155 C 30 155 30 150 60 150',
+  'M0 219 C 30 219 30 190 60 190',
+  'M0 283 C 30 283 30 230 60 230',
+]
+
 const FLOW_ROWS = [
-  ['Sales invoices', '386 entries'],
-  ['Cash & receipts', '214 entries'],
-  ['Stock movements', '282 entries'],
-  ['Payroll journals', '402 entries'],
+  { label: 'Sales invoices', short: 'Invoices', count: '386 entries', countShort: '386' },
+  { label: 'Cash & receipts', short: 'Cash', count: '214 entries', countShort: '214' },
+  { label: 'Stock movements', short: 'Stock', count: '282 entries', countShort: '282' },
+  { label: 'Payroll journals', short: 'Payroll', count: '402 entries', countShort: '402' },
 ]
 
 /* ------------------------------------------------------------- fragments */
@@ -1013,15 +1023,15 @@ function FeatureVisual({ kind }) {
 
 /* ----------------------------------------------------------- ledger flow */
 
-function FlowDot({ pathId, begin }) {
+function FlowDot({ pathId, begin, dur = '3.8s' }) {
   return (
     <circle className="sb-lf-dot" r="3.6">
-      <animateMotion dur="3.8s" begin={begin} repeatCount="indefinite">
+      <animateMotion dur={dur} begin={begin} repeatCount="indefinite">
         <mpath href={`#${pathId}`} />
       </animateMotion>
       <animate
         attributeName="opacity"
-        dur="3.8s"
+        dur={dur}
         begin={begin}
         repeatCount="indefinite"
         values="0;1;1;0"
@@ -1035,7 +1045,7 @@ function LedgerFlow() {
   return (
     <div className="sb-lf">
       <div className="sb-lf-canvas">
-        <svg className="sb-lf-lines" viewBox="0 0 1200 660" fill="none" aria-hidden="true">
+        <svg className="sb-lf-lines is-wide" viewBox="0 0 1200 660" fill="none" aria-hidden="true">
           {FLOW_PATHS.map((d, i) => (
             <path key={d} id={`sb-lf-p${i}`} d={d} className="sb-lf-path" />
           ))}
@@ -1055,19 +1065,35 @@ function LedgerFlow() {
                 <Ico name={s.icon} size={16} />
               </span>
               <div className="sb-lf-src-copy">
-                <b>{s.name}</b>
-                <span>{s.meta}</span>
+                <b>
+                  <span className="sb-lf-name-full">{s.name}</span>
+                  <span className="sb-lf-name-short">{s.short}</span>
+                </b>
+                <span>
+                  <span className="sb-lf-meta-full">{s.meta}</span>
+                  <span className="sb-lf-meta-short">{s.metaShort}</span>
+                </span>
               </div>
               <i className={`sb-lf-state is-${s.state}`} aria-hidden="true" />
             </article>
           ))}
-          <span className="sb-lf-rail" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
         </div>
 
+        <div className="sb-lf-gap" aria-hidden="true">
+          <svg className="sb-lf-lines is-compact" viewBox="0 0 60 310" fill="none">
+            {FLOW_COMPACT_PATHS.map((d, i) => (
+              <path key={d} id={`sb-lf-c${i}`} d={d} className="sb-lf-path" />
+            ))}
+            {FLOW_COMPACT_PATHS.map((d, i) => (
+              <g key={`cdots-${d}`}>
+                <FlowDot pathId={`sb-lf-c${i}`} begin={`${(i * 0.18).toFixed(2)}s`} dur="2.6s" />
+                <FlowDot pathId={`sb-lf-c${i}`} begin={`${(1.3 + i * 0.18).toFixed(2)}s`} dur="2.6s" />
+              </g>
+            ))}
+          </svg>
+        </div>
+
+        <div className="sb-lf-side">
         <article className="sb-lf-ledger">
           <div className="sb-lf-ledger-head">
             <span className="sb-lf-mark">B.</span>
@@ -1078,20 +1104,31 @@ function LedgerFlow() {
             </span>
           </div>
           <ul className="sb-lf-rows">
-            {FLOW_ROWS.map(([label, count]) => (
-              <li key={label}>
-                <span>{label}</span>
-                <b>{count}</b>
+            {FLOW_ROWS.map((row) => (
+              <li key={row.label}>
+                <span>
+                  <span className="sb-lf-row-full">{row.label}</span>
+                  <span className="sb-lf-row-short">{row.short}</span>
+                </span>
+                <b>
+                  <span className="sb-lf-count-full">{row.count}</span>
+                  <span className="sb-lf-count-short">{row.countShort}</span>
+                </b>
               </li>
             ))}
           </ul>
-          <p className="sb-lf-total">1,284 entries posted this week</p>
+          <p className="sb-lf-total">
+            <span className="sb-lf-total-full">1,284 entries posted this week</span>
+            <span className="sb-lf-total-short">1,284 posted this week</span>
+          </p>
         </article>
 
         <span className="sb-lf-live">
           <i aria-hidden="true" />
-          Synced automatically once connected
+          <span className="sb-lf-live-full">Synced automatically once connected</span>
+          <span className="sb-lf-live-short">Synced automatically</span>
         </span>
+        </div>
       </div>
       <div className="sb-lf-foot">
         <ul className="sb-lf-legend">
