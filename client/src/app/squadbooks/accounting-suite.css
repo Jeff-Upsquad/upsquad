@@ -2102,6 +2102,10 @@
   background: #eceeff;
   color: var(--violet);
 }
+.sb-lf-ico.is-plan {
+  background: #fff6ef;
+  color: #c66a2a;
+}
 
 .sb-lf-src-copy {
   display: grid;
@@ -2135,8 +2139,12 @@
   background: var(--green-dot);
   box-shadow: 0 0 0 3px #00996618;
 }
-.sb-lf-state.is-plan {
+.sb-lf-state.is-soon {
   border: 1px solid var(--g300);
+  background: var(--g100);
+}
+.sb-lf-state.is-plan {
+  border: 1px solid #d79a68;
 }
 
 .sb-lf-ledger {
@@ -2258,8 +2266,47 @@
   animation: sb-pulse 2s infinite;
 }
 
+.sb-lf-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 16px;
+}
+
+.sb-lf-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font: 400 11.5px var(--ui);
+  color: var(--g600);
+}
+.sb-lf-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.sb-lf-legend i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+.sb-lf-legend i.is-live {
+  background: var(--green-dot);
+  box-shadow: 0 0 0 3px #00996618;
+}
+.sb-lf-legend i.is-soon {
+  border: 1px solid var(--g300);
+  background: var(--g100);
+}
+.sb-lf-legend i.is-plan {
+  border: 1px solid #d79a68;
+}
+
 .sb-lf-note {
-  margin-top: 14px;
   font: 400 11.5px var(--ui);
   color: var(--g500);
 }

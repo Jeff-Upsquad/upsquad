@@ -390,9 +390,9 @@ const GLANCE = [
 // cards (positioned in %) always sit exactly on the SVG path anchors.
 const FLOW_SOURCES = [
   { id: 'cashbook', name: 'Squad Cashbook', meta: 'Cash & expenses', icon: 'receipt', state: 'live', top: '6.06%' },
-  { id: 'payroll', name: 'Squad Payroll', meta: 'Attendance & payroll', icon: 'clock', state: 'live', top: '23.94%' },
-  { id: 'attendance', name: 'Squad Attendance', meta: 'Daily check-ins', icon: 'check', state: 'live', top: '41.82%' },
-  { id: 'crm', name: 'Squad CRM', meta: 'Customers & invoices', icon: 'users', state: 'plan', top: '59.7%' },
+  { id: 'inventory', name: 'SquadBooks Inventory', meta: 'Products & stock', icon: 'layers', state: 'soon', top: '23.94%' },
+  { id: 'crm', name: 'Squad CRM', meta: 'Customers & invoices', icon: 'users', state: 'plan', top: '41.82%' },
+  { id: 'payroll', name: 'Squad Payroll', meta: 'Attendance & payroll', icon: 'clock', state: 'live', top: '59.7%' },
   { id: 'bots', name: 'Squad Bots', meta: 'AI accountant', icon: 'spark', state: 'plan', top: '77.58%' },
 ]
 
@@ -407,8 +407,8 @@ const FLOW_PATHS = [
 const FLOW_ROWS = [
   ['Sales invoices', '386 entries'],
   ['Cash & receipts', '214 entries'],
+  ['Stock movements', '282 entries'],
   ['Payroll journals', '402 entries'],
-  ['Customer records', '282 entries'],
 ]
 
 /* ------------------------------------------------------------- fragments */
@@ -1078,9 +1078,25 @@ function LedgerFlow() {
           Synced automatically once connected
         </span>
       </div>
-      <p className="sb-lf-note">
-        Illustrative data. Planned connections are labelled and confirmed during setup.
-      </p>
+      <div className="sb-lf-foot">
+        <ul className="sb-lf-legend">
+          <li>
+            <i className="is-live" aria-hidden="true" />
+            Live
+          </li>
+          <li>
+            <i className="is-soon" aria-hidden="true" />
+            Explore with us
+          </li>
+          <li>
+            <i className="is-plan" aria-hidden="true" />
+            Planned
+          </li>
+        </ul>
+        <p className="sb-lf-note">
+          Illustrative data. Connections are confirmed during setup.
+        </p>
+      </div>
     </div>
   )
 }
@@ -1275,7 +1291,7 @@ export default function AccountingSuiteLanding() {
                 <h2 className="sb-h2">Every source lands in one ledger.</h2>
               </div>
               <p className="sb-b1 sb-dz" data-dz style={{ transitionDelay: '.1s' }}>
-                Cash entries, attendance and customer records arrive in SquadBooks as journal-ready
+                Cash entries, stock movements and payroll arrive in SquadBooks as journal-ready
                 entries — no re-typing and no month-end clean-up.
               </p>
             </div>
