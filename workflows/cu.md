@@ -1,7 +1,7 @@
 # CU — Cleanup after CMPD
 
 ## Objective
-Safely remove fully merged feature worktrees and branches after CMPD, then reclaim secondary local and VPS resources. Must not prune Docker images or resources belonging to other projects sharing the VPS.
+Safely remove fully merged feature worktrees and branches after CMPD, stop the local dev server, then reclaim secondary local and VPS resources. Must not prune Docker images or resources belonging to other projects sharing the VPS.
 
 ## Preconditions
 - The preceding CMPD completed and `origin/main` contains the feature work.
@@ -23,12 +23,22 @@ Safely remove fully merged feature worktrees and branches after CMPD, then recla
    - Delete the local branch: `git branch -d <branch>`
    - Delete the remote branch if one exists: `git push origin --delete <branch>`
    - Run `git worktree prune`
-7. Clean secondary resources (upon user confirmation):
+7. Stop the local dev server — CMPD is over, so nothing should still be holding
+   localhost. Kill the Next dev server (port 3000) and the Express API (port
+   3100), then confirm both ports are free:
+   ```bash
+   pkill -f "next dev"; pkill -f "next-server"; pkill -f "concurrently"
+   lsof -i :3000 -sTCP:LISTEN; lsof -i :3100 -sTCP:LISTEN
+   ```
+   Both `lsof` calls should print nothing. If a server was started as a
+   background job in this session, kill the job too rather than relying on
+   `pkill` alone.
+8. Clean secondary resources (upon user confirmation):
    - Dangling UpSquad Docker images on the VPS:
      ```bash
      ssh root@72.61.245.97 'docker image prune -f --filter label=com.docker.compose.project=upsquad'
      ```
-8. Report each removed item and the final clean status.
+9. Report each removed item, the stopped local server, and the final clean status.
 
 ## Safety Rules
 - Never use `git branch -D` or `git worktree remove --force`.
