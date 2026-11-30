@@ -1021,6 +1021,52 @@ function FeatureVisual({ kind }) {
   return <MiniBots />
 }
 
+/* ------------------------------------------------------------ brand mark */
+
+function BrandMark({ /* static = no sway/drop (footer) */ isStatic = false, className = '' }) {
+  const tapRef = useRef(null)
+  const onPointerDown = (e) => {
+    if (isStatic || (e && (e.button !== 0 || e.ctrlKey || e.metaKey))) return
+    const el = tapRef.current
+    if (!el) return
+    el.classList.remove('is-tapped')
+    void el.offsetWidth
+    el.classList.add('is-tapped')
+  }
+
+  return (
+    <a
+      href="/"
+      aria-label="UpSquad home"
+      onPointerDown={onPointerDown}
+      className={`sb-brand${isStatic ? ' is-static' : ''}${className ? ` ${className}` : ''}`}
+    >
+      <span className="logo-drop sb-brand-drop">
+        <span
+          ref={tapRef}
+          className="logo-tap sb-brand-tap"
+          onAnimationEnd={(e) => {
+            if (e.animationName === 'tapSwing') tapRef.current?.classList.remove('is-tapped')
+          }}
+        >
+          <span className="logo-sway sb-brand-sway">
+            {isStatic ? null : (
+              <svg className="sb-brand-threads" aria-hidden="true">
+                <line x1="50%" y1="0" x2="13%" y2="100%" />
+                <line x1="50%" y1="0" x2="87%" y2="100%" />
+              </svg>
+            )}
+            <span className="sb-brand-board">
+              UpSquad
+              <i className="sb-brand-dot" aria-hidden="true" />
+            </span>
+          </span>
+        </span>
+      </span>
+    </a>
+  )
+}
+
 /* ----------------------------------------------------------- ledger flow */
 
 function FlowDot({ pathId, begin, dur = '3.8s' }) {
@@ -1243,9 +1289,7 @@ export default function AccountingSuiteLanding() {
 
       <header className={`sb-nav${scrolled ? ' scrolled' : ''}`}>
         <div className="sb-wrap sb-nav-inner">
-          <a className="sb-logo" href="/" aria-label="UpSquad home">
-            upsquad<span aria-hidden="true">.</span>
-          </a>
+          <BrandMark />
           <nav className="sb-nav-links" aria-label="SquadBooks navigation">
             <a href="#platform">The product</a>
             <a href="#apps">Connected apps</a>
@@ -1570,9 +1614,7 @@ export default function AccountingSuiteLanding() {
       <footer className="sb-footer">
         <div className="sb-wrap sb-footer-inner">
           <div className="sb-footer-brand">
-            <a className="sb-logo" href="/">
-              upsquad<span aria-hidden="true">.</span>
-            </a>
+            <BrandMark isStatic />
             <p>SquadBooks and connected apps, by UpSquad.</p>
           </div>
           <nav aria-label="Footer">
