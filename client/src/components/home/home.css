@@ -28,8 +28,9 @@ html{scroll-behavior:smooth}
 .hm-root{font-feature-settings:normal}
 .hm-root :where(h1,h2,h3,h4,h5,h6){font-family:inherit;font-weight:bold;color:inherit;letter-spacing:inherit;line-height:inherit}
 .hm-root :where(svg){display:inline;vertical-align:baseline}
-.hm-h0:hover { transform:translateY(-2px) !important }
+.hm-h0:hover { transform:translateY(-2px) !important; box-shadow:0 16px 30px -14px rgba(10,10,20,.65) !important }
 .hm-h1:hover { transform:translateY(-2px) !important }
-.hm-h2:hover { background:rgba(0,0,0,.05) !important }
-.hm-h3:hover { transform:translateY(-4px) !important; border-color:rgba(255,255,255,.2) !important }
-.hm-h4:hover { transform:translateY(-6px) !important; box-shadow:0 26px 60px -26px rgba(0,0,0,.28) !important }
+.hm-h2:hover { transform:translateY(-2px) !important }
+.hm-h3:hover { background:rgba(0,0,0,.05) !important }
+.hm-h4:hover { transform:translateY(-4px) !important; border-color:rgba(255,255,255,.2) !important }
+.hm-h5:hover { transform:translateY(-6px) !important; box-shadow:0 26px 60px -26px rgba(0,0,0,.28) !important }
