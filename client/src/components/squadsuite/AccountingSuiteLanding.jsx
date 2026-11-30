@@ -386,6 +386,31 @@ const GLANCE = [
   { value: 8, suffix: '', label: 'connected apps', note: 'Add only the ones your business actually needs.' },
 ]
 
+// Source → ledger diagram. The canvas is a fixed 1200×660 box so the HTML
+// cards (positioned in %) always sit exactly on the SVG path anchors.
+const FLOW_SOURCES = [
+  { id: 'cashbook', name: 'Squad Cashbook', meta: 'Cash & expenses', icon: 'receipt', state: 'live', top: '6.06%' },
+  { id: 'payroll', name: 'Squad Payroll', meta: 'Attendance & payroll', icon: 'clock', state: 'live', top: '23.94%' },
+  { id: 'attendance', name: 'Squad Attendance', meta: 'Daily check-ins', icon: 'check', state: 'live', top: '41.82%' },
+  { id: 'crm', name: 'Squad CRM', meta: 'Customers & invoices', icon: 'users', state: 'plan', top: '59.7%' },
+  { id: 'bots', name: 'Squad Bots', meta: 'AI accountant', icon: 'spark', state: 'plan', top: '77.58%' },
+]
+
+const FLOW_PATHS = [
+  'M396 82 C 560 82 612 232 780 255',
+  'M396 200 C 560 200 618 262 780 285',
+  'M396 318 C 560 318 620 306 780 315',
+  'M396 436 C 560 436 618 348 780 345',
+  'M396 554 C 560 554 612 420 780 375',
+]
+
+const FLOW_ROWS = [
+  ['Sales invoices', '386 entries'],
+  ['Cash & receipts', '214 entries'],
+  ['Payroll journals', '402 entries'],
+  ['Customer records', '282 entries'],
+]
+
 /* ------------------------------------------------------------- fragments */
 
 function Status({ state, children }) {
@@ -978,6 +1003,88 @@ function FeatureVisual({ kind }) {
   return <MiniBots />
 }
 
+/* ----------------------------------------------------------- ledger flow */
+
+function FlowDot({ pathId, begin }) {
+  return (
+    <circle className="sb-lf-dot" r="3.6">
+      <animateMotion dur="3.8s" begin={begin} repeatCount="indefinite">
+        <mpath href={`#${pathId}`} />
+      </animateMotion>
+      <animate
+        attributeName="opacity"
+        dur="3.8s"
+        begin={begin}
+        repeatCount="indefinite"
+        values="0;1;1;0"
+        keyTimes="0;0.07;0.92;1"
+      />
+    </circle>
+  )
+}
+
+function LedgerFlow() {
+  return (
+    <div className="sb-lf">
+      <div className="sb-lf-canvas">
+        <svg className="sb-lf-lines" viewBox="0 0 1200 660" fill="none" aria-hidden="true">
+          {FLOW_PATHS.map((d, i) => (
+            <path key={d} id={`sb-lf-p${i}`} d={d} className="sb-lf-path" />
+          ))}
+          {FLOW_PATHS.map((d, i) => (
+            <g key={`dots-${d}`}>
+              <FlowDot pathId={`sb-lf-p${i}`} begin={`${(i * 0.26).toFixed(2)}s`} />
+              <FlowDot pathId={`sb-lf-p${i}`} begin={`${(1.9 + i * 0.26).toFixed(2)}s`} />
+              <circle className="sb-lf-end" cx="780" cy={[255, 285, 315, 345, 375][i]} r="2.9" />
+            </g>
+          ))}
+        </svg>
+
+        {FLOW_SOURCES.map((s) => (
+          <article className="sb-lf-src" key={s.id} style={{ '--t': s.top }}>
+            <span className={`sb-lf-ico is-${s.state}`}>
+              <Ico name={s.icon} size={16} />
+            </span>
+            <div className="sb-lf-src-copy">
+              <b>{s.name}</b>
+              <span>{s.meta}</span>
+            </div>
+            <i className={`sb-lf-state is-${s.state}`} aria-hidden="true" />
+          </article>
+        ))}
+
+        <article className="sb-lf-ledger">
+          <div className="sb-lf-ledger-head">
+            <span className="sb-lf-mark">B.</span>
+            <b>SquadBooks</b>
+            <span className="sb-lf-pill">
+              <i aria-hidden="true" />
+              Syncing
+            </span>
+          </div>
+          <ul className="sb-lf-rows">
+            {FLOW_ROWS.map(([label, count]) => (
+              <li key={label}>
+                <span>{label}</span>
+                <b>{count}</b>
+              </li>
+            ))}
+          </ul>
+          <p className="sb-lf-total">1,284 entries posted this week</p>
+        </article>
+
+        <span className="sb-lf-live">
+          <i aria-hidden="true" />
+          Synced automatically once connected
+        </span>
+      </div>
+      <p className="sb-lf-note">
+        Illustrative data. Planned connections are labelled and confirmed during setup.
+      </p>
+    </div>
+  )
+}
+
 /* ----------------------------------------------------------------- page */
 
 export default function AccountingSuiteLanding() {
@@ -1155,6 +1262,26 @@ export default function AccountingSuiteLanding() {
                   </div>
                 </article>
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* -------------------------------------------------------- ledger */}
+        <section className="sb-sec sb-lf-sec" id="ledger">
+          <div className="sb-wrap">
+            <div className="sb-head">
+              <div className="sb-dz" data-dz>
+                <TypeLabel text="How it connects" />
+                <h2 className="sb-h2">Every source lands in one ledger.</h2>
+              </div>
+              <p className="sb-b1 sb-dz" data-dz style={{ transitionDelay: '.1s' }}>
+                Cash entries, attendance and customer records arrive in SquadBooks as journal-ready
+                entries — no re-typing and no month-end clean-up.
+              </p>
+            </div>
+
+            <div className="sb-dz" data-dz>
+              <LedgerFlow />
             </div>
           </div>
         </section>
