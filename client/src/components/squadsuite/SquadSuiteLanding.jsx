@@ -414,311 +414,259 @@ function BrandMark({ isStatic = false }) {
 
 /* ------------------------------------------------------------- app window */
 
-function SquadHubWindow({ innerRef, focus = false }) {
-  const quick = [
-    { icon: 'home', label: 'My home', on: true },
-    { icon: 'inbox', label: 'Inbox' },
-    { icon: 'payroll', label: 'My Day' },
-    { icon: 'repeat', label: 'Routines' },
-    { icon: 'check', label: 'My Tasks' },
-    { icon: 'flag', label: 'Goals' },
-  ]
-  const recents = [
-    ['Candidates', ''],
-    ['Daily Check-In', ''],
-    ['Meetings', ''],
-    ['Requirement Cards', '20'],
-    ['Squad Clips', ''],
-    ['SquadCRM TeamChat', ''],
-  ]
-  const stats = [
-    ['New Tasks', '54', 'to review', 'human + ai concept ui', false],
-    ['Today', '6', 'items', 'Google playstore account', false],
-    ['Overdue', '1', 'items', 'GST filing', true],
-    ['Tomorrow', '0', 'items', 'Wide open', false],
-    ['All tasks', '161', 'items', 'GST filing', false],
-  ]
-  const chips = [
-    ['Urgent', '21'],
-    ['Work Overdue', '46'],
-    ['Calls', '1'],
-    ['Knowledge Doc', '6'],
-    ['Goals', '1'],
-  ]
-  const priority = [
-    ['review the current applicants and clear old ones', 'No dates', '5h 1m', false],
-    ['GST filing', 'Work overdue · Nov 29 · Due Sep 25', '1h 14m', true],
-    ['Email to Hashim, Shifas, Chindoora', 'Work overdue · Nov 30', '50m', true],
-  ]
+// SquadHub's home screen, rebuilt from the live app in its light theme: the
+// same rails, sidebar, greeting, focus list and team chat you get after signing
+// in. Every size below is the app's own design value at an 828px-wide window;
+// the CSS turns them into cqw units so the whole screen stays in proportion at
+// whatever width the scene gives it.
+const HUB_PATHS = {
+  home: 'm3 10 7.7-6a2 2 0 0 1 2.6 0L21 10v8a3 3 0 0 1-3 3h-3v-6a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v6H6a3 3 0 0 1-3-3Z',
+  check: 'm8 12 3 3 5-6M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+  chat: 'M21 11.5a8.5 8.5 0 0 1-8.5 8.5H7l-5 2 1.8-5.2A8.5 8.5 0 1 1 21 11.5Z',
+  calendar: 'M4 5h16v16H4ZM8 2v6M16 2v6M4 11h16M8 15h2M14 15h2',
+  doc: 'M14 2H5v20h14V7Zm0 0v6h5M8 12h8M8 16h6',
+  clock: 'M12 8v5l3 2M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0',
+  layers: 'm12 3 10 5-10 5L2 8Zm-10 9 10 5 10-5M2 16l10 5 10-5',
+  hash: 'M7 20 11 4M13 20l4-16M5 9h15M4 15h15',
+  chevron: 'm6 9 6 6 6-6',
+  chevronRight: 'm9 5 7 7-7 7',
+  search: 'M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
+  bell: 'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4',
+  sparkle: 'm12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3Z',
+  arrow: 'M5 12h14m-6-6 6 6-6 6',
+  open: 'M6 18 18 6M6 6h12v12',
+  tick: 'm5 12 4 4L19 6',
+}
 
+function HubIco({ name, size = 14, className = '' }) {
+  return (
+    <svg
+      className={`hub-ico${className ? ` ${className}` : ''}`}
+      style={{ width: `calc(${size} * var(--hu))`, height: `calc(${size} * var(--hu))` }}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.65"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d={HUB_PATHS[name]} />
+    </svg>
+  )
+}
+
+const HUB_RAIL = [
+  ['home', 'My home', true],
+  ['check', 'My tasks', false],
+  ['chat', 'Team chat', false],
+  ['calendar', 'Day planner', false],
+]
+
+const HUB_SIDE = [
+  ['home', 'My home', '', true],
+  ['check', 'My tasks', '3', false],
+  ['chat', 'Team chat', '2', false],
+  ['calendar', 'Day planner', '', false],
+]
+
+const HUB_SPACES = [
+  ['Website launch', ''],
+  ['Marketing', 'is-line'],
+  ['Product', 'is-gray'],
+]
+
+const HUB_TASKS = [
+  ['Give the homepage its final polish', 'Website launch', 'AM', false],
+  ['Share the campaign brief with the team', 'Marketing', 'SK', false],
+  ['Review the new onboarding flow', 'Product', 'JD', true],
+  ['Prepare notes for the client catch-up', 'Client work', 'AM', false],
+]
+
+function SquadHubWindow({ innerRef, focus = false }) {
   return (
     <div className={`sq-win-wrap${focus ? ' is-focus' : ''}`} ref={innerRef}>
       <div
         className="sq-win sq-hub"
         role="img"
-        aria-label="The SquadHub home screen in dark mode, showing Jeff's tasks, priorities and focus list"
+        aria-label="The SquadHub home screen in light mode, showing My home with Jordan's focus list and the website-launch team chat"
       >
-        <nav className="sq-hub-rail" aria-hidden="true">
-          <span className="sq-hub-rail-logo" />
-          {[
-            ['home', 'Home', true],
-            ['inbox', 'Inbox', false],
-            ['check', 'Tasks', false],
-            ['file', 'Docs', false],
-            ['payroll', 'Cal', false],
-            ['hub', 'Apps', false],
-            ['books', 'Res', false],
-            ['clock', 'Time', false],
-            ['dots', 'More', false],
-          ].map(([icon, label, on]) => (
-            <span key={label} className={`sq-hub-rail-item${on ? ' is-on' : ''}`}>
-              <Ico name={icon} size={12} />
-              <small>{label}</small>
+        <div className="hub">
+          <nav className="hub-rail">
+            <span className="hub-logo">SH</span>
+            {HUB_RAIL.map(([icon, label, on]) => (
+              <span key={label} className={`hub-rail-btn${on ? ' is-on' : ''}`}>
+                <HubIco name={icon} size={17} />
+              </span>
+            ))}
+            <span className="hub-rail-div" />
+            <span className="hub-rail-btn">
+              <HubIco name="doc" size={17} />
             </span>
-          ))}
-          <span className="sq-hub-rail-gap" />
-          <span className="sq-hub-rail-item">
-            <Ico name="lifebuoy" size={12} />
-            <small>Support</small>
-          </span>
-          <span className="sq-hub-rail-item">
-            <Ico name="moon" size={12} />
-            <small>Theme</small>
-          </span>
-          <span className="sq-hub-rail-avatar">J</span>
-        </nav>
+            <span className="hub-rail-btn">
+              <HubIco name="clock" size={17} />
+            </span>
+            <span className="hub-rail-foot">
+              <span className="hub-av">JD</span>
+            </span>
+          </nav>
 
-        <aside className="sq-hub-side" aria-hidden="true">
-          <div className="sq-hub-brand">
-            <span className="sq-hub-brand-mark">S</span>
-            <div>
-              <b>SquadHub</b>
-              <small>Powered by UpSquad</small>
+          <aside className="hub-side">
+            <div className="hub-team">
+              <span className="hub-team-ico">
+                <HubIco name="layers" size={16} />
+              </span>
+              Our workspace
+              <HubIco name="chevron" size={13} className="hub-team-chev" />
             </div>
-            <Ico name="chevron" size={8} className="sq-hub-collapse" />
-          </div>
 
-          <div className="sq-hub-search">
-            <Ico name="search" size={8} />
-            <span>Search or jump to...</span>
-            <kbd>⌘K</kbd>
-          </div>
-
-          <div className="sq-hub-quick">
-            {quick.map((item) => (
-              <span key={item.label} className={`sq-hub-quick-item${item.on ? ' is-on' : ''}`}>
-                <Ico name={item.icon} size={10} />
-                {item.label}
-              </span>
-            ))}
-          </div>
-
-          <div className="sq-hub-side-label">
-            Recent apps <span>All apps</span>
-          </div>
-          <div className="sq-hub-recents">
-            {recents.map(([label, count]) => (
-              <span key={label}>
-                <i />
+            <div className="hub-label">WORKSPACE</div>
+            {HUB_SIDE.map(([icon, label, count, on]) => (
+              <span key={label} className={`hub-nav${on ? ' is-on' : ''}`}>
+                <HubIco name={icon} size={13} />
                 {label}
-                {count ? <em>{count}</em> : null}
+                {count ? <b>{count}</b> : null}
               </span>
             ))}
-          </div>
 
-          <div className="sq-hub-toggle">
-            <span className="is-on">Work</span>
-            <span>Chat</span>
-          </div>
+            <div className="hub-label">YOUR SPACES</div>
+            {HUB_SPACES.map(([label, tone]) => (
+              <span key={label} className="hub-space">
+                <i className={`hub-sq${tone ? ` ${tone}` : ''}`} />
+                {label}
+              </span>
+            ))}
 
-          <div className="sq-hub-side-label">Favorites</div>
-          <div className="sq-hub-recents">
-            <span>
-              <i />
-              Development
+            <div className="hub-label">CHANNELS</div>
+            <span className="hub-nav">
+              <HubIco name="hash" size={13} />
+              team-updates
             </span>
-            <span>
-              <i />
-              Squadbooks
+            <span className="hub-nav">
+              <HubIco name="hash" size={13} />
+              website-launch
             </span>
-          </div>
 
-          <div className="sq-hub-side-label">
-            Workspaces <span>+</span>
-          </div>
-          <div className="sq-hub-recents">
-            <span>
-              <i />
-              Made by us
-            </span>
-            <span>
-              <i />
-              tag connect
-            </span>
-            <span>
-              <i />
-              Santhigiri
-            </span>
-            <span>
-              <i />
-              Growth Digital Hub
-            </span>
-          </div>
+            <div className="hub-side-foot">
+              <i className="hub-dot" />
+              A little more in sync.
+            </div>
+          </aside>
 
-          <div className="sq-hub-side-label">Channels</div>
-          <div className="sq-hub-recents">
-            <span>
-              <i /># general
-            </span>
-            <span>
-              <i /># daily-ops
-            </span>
-          </div>
-        </aside>
+          <div className="hub-main">
+            <div className="hub-top">
+              <span className="hub-crumbs">
+                Workspace
+                <HubIco name="chevronRight" size={12} />
+                My home
+              </span>
+              <span className="hub-top-right">
+                <HubIco name="search" size={12} />
+                <HubIco name="bell" size={12} />
+                <span className="hub-av">JD</span>
+              </span>
+            </div>
 
-        <div className="sq-hub-main">
-          <div className="sq-hub-tabs" aria-hidden="true">
-            <span className="is-on">
-              <Ico name="home" size={8} />
-              Home
-              <b>×</b>
-            </span>
-            <span>
-              <Ico name="books" size={8} />
-              Squad Clips
-            </span>
-            <span className="sq-hub-tabs-plus">+</span>
-          </div>
-
-          <div className="sq-hub-scroll">
-            <span className="sq-hub-date">Tuesday, Dec 1 · Week 49 · Q4</span>
-
-            <div className="sq-hub-hero">
-              <div>
-                <h3>
-                  Good morning, Jeff<span>.</span>
+            <div className="hub-body">
+              <div className="hub-head">
+                <span className="hub-eyebrow">A LITTLE CLARITY FOR YOUR DAY</span>
+                <h3 className="hub-hi">
+                  Good morning, Jordan<span className="hub-star"> ✳</span>
                 </h3>
-                <p>A focused hour beats a scattered day.</p>
+                <p>Here’s what’s happening in your corner of the squad.</p>
               </div>
-              <div className="sq-hub-timer">
-                <div className="sq-hub-ring">
-                  <b>0%</b>
+
+              <div className="hub-stats">
+                <div>
+                  <span>YOUR FOCUS</span>
+                  <b>
+                    3<small>tasks to move forward</small>
+                  </b>
                 </div>
                 <div>
-                  <div className="sq-hub-timer-val">
-                    <b>0m</b>
-                    <span>worked</span>
-                  </div>
-                  <div className="sq-hub-timer-meta">of 9h · 0% · Not tracking</div>
-                  <div className="sq-hub-timer-actions">
-                    <span>
-                      <Ico name="play" size={5} />
-                      Work
-                    </span>
-                    <span>
-                      <Ico name="play" size={5} />
-                      Break
-                    </span>
-                    <span>
-                      <Ico name="play" size={5} />
-                      No work
-                    </span>
-                  </div>
+                  <span>MAKING PROGRESS</span>
+                  <b>
+                    01<small>completed tasks</small>
+                  </b>
+                </div>
+                <div>
+                  <span>TIME WELL SPENT</span>
+                  <b>
+                    02<i className="hub-unit">h</i> 24<i className="hub-unit">m</i>
+                    <small>tracked today</small>
+                  </b>
                 </div>
               </div>
-            </div>
 
-            <div className="sq-hub-stats">
-              {stats.map(([label, value, unit, note, red]) => (
-                <div className="sq-hub-stat" key={label}>
-                  <div className="sq-hub-stat-lbl">
-                    <i />
-                    {label}
+              <div className="hub-grid">
+                <div className="hub-focus">
+                  <div className="hub-ph">
+                    <b>
+                      <HubIco name="check" size={17} />
+                      Your focus list
+                    </b>
+                    <span>3 open</span>
                   </div>
-                  <div className={`sq-hub-stat-val${red ? ' is-red' : ''}`}>
-                    <b>{value}</b>
-                    <span>{unit}</span>
+                  {HUB_TASKS.map(([title, space, who, done]) => (
+                    <div key={title} className={`hub-task${done ? ' is-done' : ''}`}>
+                      <span className="hub-check">
+                        {done ? <HubIco name="tick" size={12} /> : null}
+                      </span>
+                      <div>
+                        <b>{title}</b>
+                        <span>{space}</span>
+                      </div>
+                      <span className="hub-av">{who}</span>
+                    </div>
+                  ))}
+                  <div className="hub-focus-foot">
+                    <HubIco name="sparkle" size={14} />
+                    Small steps. Shared momentum.
                   </div>
-                  <div className="sq-hub-stat-note">{note}</div>
                 </div>
-              ))}
-            </div>
 
-            <div className="sq-hub-chips">
-              {chips.map(([label, count]) => (
-                <span className="sq-hub-chip" key={label}>
-                  <i />
-                  {label}
-                  <b>{count}</b>
-                </span>
-              ))}
-            </div>
-
-            <div className="sq-hub-panel">
-              <div className="sq-hub-panel-head">
-                <span className="sq-hub-dot-green" />
-                In progress <em>1</em>
-                <span className="sq-hub-panel-right">
-                  <Ico name="clock" size={6} />
-                  1h
-                </span>
-              </div>
-              <div className="sq-hub-task">
-                <span className="sq-hub-checkbox" />
-                <div className="sq-hub-task-copy">
-                  <b>Recheck candidates module with onboarding modules — can we merge the 2?</b>
-                  <span>
-                    No dates <i>10m</i>
-                  </span>
-                </div>
-                <span className="sq-hub-avatar is-blue">J</span>
-              </div>
-            </div>
-
-            <div className="sq-hub-panel">
-              <div className="sq-hub-panel-head">
-                <Ico name="star" size={8} className="sq-hub-star-ico" />
-                Top Priority <em>3 items</em>
-              </div>
-              {priority.map(([title, meta, time, late]) => (
-                <div className="sq-hub-task" key={title}>
-                  <span className="sq-hub-checkbox" />
-                  <div className="sq-hub-task-copy">
-                    <b>{title}</b>
-                    <span className={late ? 'is-late' : ''}>
-                      {meta} <i>{time}</i>
-                    </span>
+                <div className="hub-chat">
+                  <div className="hub-ph">
+                    <b>
+                      <HubIco name="hash" size={17} />
+                      website-launch
+                    </b>
+                    <span>TEAM CHAT</span>
                   </div>
-                  <span className="sq-hub-avatar is-blue">J</span>
-                </div>
-              ))}
-            </div>
 
-            <div className="sq-hub-panel sq-hub-focuspanel">
-              <div className="sq-hub-panel-head">
-                <Ico name="check" size={8} />
-                Focus list <em>15</em>
-                <span className="sq-hub-focus-group">Group: Task type</span>
-              </div>
-              <div className="sq-hub-task">
-                <span className="sq-hub-checkbox" />
-                <div className="sq-hub-task-copy">
-                  <b>Call with Chindoora about the GST filing</b>
-                  <span>
-                    Today <i>30m</i>
-                  </span>
+                  <div className="hub-msg">
+                    <span className="hub-av">AM</span>
+                    <div>
+                      <strong>
+                        Anjali <time>10:24</time>
+                      </strong>
+                      <p>The homepage is ready for a fresh pair of eyes. Who’s up for a quick review?</p>
+                      <span className="hub-attach">
+                        <HubIco name="doc" size={14} />
+                        Homepage brief
+                        <HubIco name="open" size={12} />
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="hub-msg">
+                    <span className="hub-av is-dark">SK</span>
+                    <div>
+                      <strong>
+                        Sanjay <time>10:26</time>
+                      </strong>
+                      <p>On it! I’ll leave my feedback on the task.</p>
+                      <span className="hub-react">
+                        <HubIco name="tick" size={12} />2
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="hub-join">
+                    Join the conversation
+                    <HubIco name="arrow" size={14} />
+                  </div>
                 </div>
-                <span className="sq-hub-avatar is-blue">J</span>
-              </div>
-              <div className="sq-hub-task">
-                <span className="sq-hub-checkbox" />
-                <div className="sq-hub-task-copy">
-                  <b>Review the onboarding flow</b>
-                  <span>
-                    Tomorrow <i>20m</i>
-                  </span>
-                </div>
-                <span className="sq-hub-avatar">J</span>
               </div>
             </div>
           </div>
