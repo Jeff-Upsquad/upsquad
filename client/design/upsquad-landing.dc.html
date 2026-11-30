@@ -35,8 +35,16 @@ a:hover{color:#0a7fae}
 @keyframes pl-orbit{from{transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)))}to{transform:rotate(calc(var(--a) + 360deg * var(--d))) translateX(var(--r)) rotate(calc(-1 * var(--a) - 360deg * var(--d)))}}
 @keyframes pl-dash{to{stroke-dashoffset:-12}}
 @keyframes pl-bar{from{width:0%}to{width:100%}}
+@keyframes pl-seam{0%,100%{opacity:.62}50%{opacity:1}}
+@keyframes pl-matrix{from{background-position:0 0,0 0}to{background-position:0 -28px,0 0}}
+@keyframes pl-ember{0%{transform:translateY(16px) scale(.5);opacity:0}25%{opacity:.9}100%{transform:translateY(-96px) scale(1);opacity:0}}
+@keyframes pl-scan{0%{transform:translateY(-110%)}100%{transform:translateY(560%)}}
+@keyframes pl-drift{from{background-position:0 0}to{background-position:0 -24px}}
+@keyframes pl-breathe{from{transform:scale(1.06)}to{transform:scale(1.076)}}
 @media (max-width:760px){[data-m-hide]{display:none!important}[data-m-pad]{padding-left:20px!important;padding-right:20px!important}[data-m-app]{grid-template-columns:minmax(0,1fr)!important}[data-m-app]>div:first-child{display:none!important}[data-m-w]{width:auto!important}[data-m-agent]{left:50%!important}}
 @media (max-width:860px){[data-m-static]{position:static!important}}
+@media (max-width:980px){[data-m-figure]{order:-1;flex:0 0 100%!important;width:min(70vw,380px)!important;margin:0 auto!important}[data-m-labels]{flex:1 1 42%!important;max-width:none!important}[data-m-head]{justify-content:flex-start!important}}
+@media (max-width:640px){[data-m-labels]{flex:1 1 100%!important}}
 @media (max-width:420px){[data-m-agent]{left:44%!important}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important}}
 </style>
@@ -56,7 +64,7 @@ a:hover{color:#0a7fae}
       </span>
     </a>
     <div data-m-hide="" style="display:flex;align-items:center;gap:28px;flex-wrap:wrap">
-      <a href="#idea" style="font-size:14px;color:#525252">The idea</a>
+      <a href="#mission" style="font-size:14px;color:#525252">Mission</a>
       <a href="#categories" style="font-size:14px;color:#525252">The Squads</a>
       <a href="#ways-to-work" style="font-size:14px;color:#525252">How it Works</a>
       <a href="#squadhub" style="font-size:14px;color:#525252">SquadHub</a>
@@ -164,6 +172,119 @@ a:hover{color:#0a7fae}
   </div>
 </div>
 </sc-if>
+
+<!-- MISSION: human + AI, not AI only. Portrait supplied by the client (Yellow.png), cut out and composited in-section. -->
+<section id="mission" data-screen-label="Mission" style="position:relative;overflow:hidden;background:#07070a;color:#fff;padding:clamp(72px,9vw,128px) 24px clamp(60px,7vw,104px);scroll-margin-top:96px">
+  <div aria-hidden="true" style="position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 78% 62% at 50% 30%,#000 18%,transparent 76%);-webkit-mask-image:radial-gradient(ellipse 78% 62% at 50% 30%,#000 18%,transparent 76%)"></div>
+  <div aria-hidden="true" style="position:absolute;left:50%;top:-22%;width:980px;height:980px;transform:translateX(-50%);border-radius:999px;background:radial-gradient(circle,rgba(120,100,220,.14),transparent 60%);filter:blur(10px);pointer-events:none"></div>
+  <div aria-hidden="true" style="position:absolute;left:-12%;bottom:-18%;width:560px;height:560px;border-radius:999px;background:radial-gradient(circle,rgba(214,186,0,.13),transparent 66%);filter:blur(24px);pointer-events:none"></div>
+  <div aria-hidden="true" style="position:absolute;right:-14%;top:24%;width:620px;height:620px;border-radius:999px;background:radial-gradient(circle,rgba(20,160,214,.16),transparent 66%);filter:blur(24px);pointer-events:none"></div>
+
+  <div style="position:relative;max-width:1152px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 40px">
+      <div style="max-width:780px;min-width:0">
+        <div style="display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;font-family:'Sometype Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.2em;color:rgba(255,255,255,.5)"><span style="height:1px;width:28px;background:rgba(255,255,255,.28)"></span>Our mission</div>
+        <h2 style="margin:0;font-family:'Plus Jakarta Sans',sans-serif;font-weight:650;font-size:clamp(38px,5.2vw,66px);line-height:1.01;letter-spacing:-.045em;color:#fff;text-wrap:balance">The future isn’t AI only.<br>It’s <span style="font-family:'Shantell Sans',cursive;font-weight:500;letter-spacing:-.02em;background:linear-gradient(100deg,#ffff99 0%,#f0e7bb 36%,#8fe3ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent">Human + AI.</span></h2>
+        <p style="margin:24px 0 0;max-width:640px;font-size:18px;line-height:1.65;color:rgba(255,255,255,.6);text-wrap:pretty">We believe the businesses that win in the future won’t choose between people and machines. They’ll put them in the same loop — human judgement, amplified by AI — and far out-succeed businesses that pick human-only or AI-only.</p>
+      </div>
+      <a href="#together" style="display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 22px;font-size:14px;font-weight:500;color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);white-space:nowrap;backdrop-filter:blur(12px)" style-hover="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)">Learn more <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+    </div>
+
+    <div style="margin-top:clamp(44px,6vw,76px);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(16px,3vw,40px)">
+      <div data-m-labels="" style="flex:1 1 220px;max-width:280px;min-width:0;display:flex;flex-direction:column;gap:17px">
+        <div data-m-head="" style="display:flex;align-items:center;justify-content:flex-end;gap:10px">
+          <span style="width:7px;height:7px;border-radius:999px;background:#ffff99;box-shadow:0 0 14px rgba(255,255,153,.9)"></span>
+          <span style="font-family:'Sometype Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.18em;color:rgba(255,255,153,.7)">Human only</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="font-family:'Sometype Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.72);white-space:nowrap">Judgement</span>
+          <span style="height:1px;flex:1;min-width:24px;background:linear-gradient(90deg,rgba(255,255,153,.06),rgba(255,255,153,.36))"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="font-family:'Sometype Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.72);white-space:nowrap">Accountability</span>
+          <span style="height:1px;flex:1;min-width:24px;background:linear-gradient(90deg,rgba(255,255,153,.06),rgba(255,255,153,.36))"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="font-family:'Sometype Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.72);white-space:nowrap">Trust</span>
+          <span style="height:1px;flex:1;min-width:24px;background:linear-gradient(90deg,rgba(255,255,153,.06),rgba(255,255,153,.36))"></span>
+        </div>
+      </div>
+
+      <div data-m-figure="" style="position:relative;flex:0 0 auto;width:clamp(300px,46vw,500px);aspect-ratio:4/5">
+        <div aria-hidden="true" style="position:absolute;left:-10%;top:14%;width:58%;height:72%;border-radius:999px;background:radial-gradient(ellipse at 60% 45%,rgba(214,186,0,.16),transparent 66%);filter:blur(42px)"></div>
+        <div aria-hidden="true" style="position:absolute;right:-10%;top:14%;width:58%;height:72%;border-radius:999px;background:radial-gradient(ellipse at 40% 45%,rgba(20,160,214,.22),transparent 66%);filter:blur(42px)"></div>
+
+        <div style="position:absolute;inset:0;overflow:hidden;mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 84%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 11%,#000 89%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 14%,#000 84%,transparent 100%),linear-gradient(90deg,transparent 0%,#000 11%,#000 89%,transparent 100%);mask-composite:intersect;-webkit-mask-composite:source-in">
+          <div style="position:absolute;inset:0;animation:pl-breathe 14s ease-in-out infinite alternate">
+            <img src="/images/mission/human-ai-portrait.webp" alt="A portrait split down the middle: one side human, the other an animated digital rendering of the same face" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(0 50% 0 0);filter:saturate(1.02) contrast(1.02)" />
+            <div aria-hidden="true" style="position:absolute;inset:0;clip-path:inset(0 0 0 50%);mask-image:url('/images/mission/human-ai-portrait.webp');-webkit-mask-image:url('/images/mission/human-ai-portrait.webp');mask-size:100% 100%;-webkit-mask-size:100% 100%;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat">
+              <img src="/images/mission/human-ai-portrait.webp" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.82)" />
+              <div style="position:absolute;inset:0;background:linear-gradient(160deg,#0a7fae 0%,#123a63 52%,#06121f 100%);mix-blend-mode:color;opacity:.9"></div>
+              <div style="position:absolute;inset:0;background:radial-gradient(circle at 58% 36%,rgba(143,227,255,.28),transparent 60%);mix-blend-mode:screen"></div>
+              <div style="position:absolute;inset:0;background-image:radial-gradient(circle,rgba(143,227,255,.85) 1px,transparent 1.4px);background-size:6px 6px;mix-blend-mode:screen;opacity:.24;animation:pl-drift 9s linear infinite;mask-image:radial-gradient(ellipse 64% 62% at 50% 42%,#000 38%,transparent 84%);-webkit-mask-image:radial-gradient(ellipse 64% 62% at 50% 42%,#000 38%,transparent 84%)"></div>
+              <div style="position:absolute;inset:0;background-image:repeating-linear-gradient(0deg,rgba(2,8,16,.45) 0px,rgba(2,8,16,.45) 1px,transparent 1px,transparent 4px);opacity:.38"></div>
+              <div style="position:absolute;left:0;right:0;top:0;height:20%;background:linear-gradient(180deg,transparent,rgba(143,227,255,.32),transparent);mix-blend-mode:screen;animation:pl-scan 7s linear infinite"></div>
+            </div>
+          </div>
+        </div>
+
+        <div aria-hidden="true" style="position:absolute;left:50%;top:0;height:100%;width:44px;transform:translateX(-50%);background:linear-gradient(180deg,transparent,rgba(160,140,255,.14) 18%,rgba(180,170,255,.22) 50%,rgba(143,227,255,.14) 82%,transparent);filter:blur(16px)"></div>
+        <div aria-hidden="true" style="position:absolute;left:50%;top:-3%;height:106%;width:2px;transform:translateX(-50%);background:linear-gradient(180deg,transparent 1%,rgba(255,255,255,.35) 12%,#fff 34%,#cdbcff 50%,#8fe3ff 70%,transparent 99%);box-shadow:0 0 14px 1px rgba(190,175,255,.6),0 0 48px 7px rgba(110,150,255,.2);animation:pl-seam 6s ease-in-out infinite"></div>
+
+        <span aria-hidden="true" style="position:absolute;left:48.5%;top:22%;width:3px;height:3px;border-radius:999px;background:#fff3b8;box-shadow:0 0 8px #fff3b8;animation:pl-ember 7s ease-in-out infinite;animation-delay:.4s"></span>
+        <span aria-hidden="true" style="position:absolute;left:51%;top:35%;width:2px;height:2px;border-radius:999px;background:#cdbcff;box-shadow:0 0 8px #cdbcff;animation:pl-ember 8s ease-in-out infinite;animation-delay:1.6s"></span>
+        <span aria-hidden="true" style="position:absolute;left:49.5%;top:50%;width:3px;height:3px;border-radius:999px;background:#8fe3ff;box-shadow:0 0 8px #8fe3ff;animation:pl-ember 6.5s ease-in-out infinite;animation-delay:3.1s"></span>
+        <span aria-hidden="true" style="position:absolute;left:50.5%;top:64%;width:2px;height:2px;border-radius:999px;background:#cdbcff;box-shadow:0 0 8px #cdbcff;animation:pl-ember 9s ease-in-out infinite;animation-delay:4.4s"></span>
+        <span aria-hidden="true" style="position:absolute;left:49%;top:76%;width:3px;height:3px;border-radius:999px;background:#fff3b8;box-shadow:0 0 8px #fff3b8;animation:pl-ember 7.5s ease-in-out infinite;animation-delay:2.2s"></span>
+        <span aria-hidden="true" style="position:absolute;left:63%;top:42%;width:2px;height:2px;border-radius:999px;background:#8fe3ff;box-shadow:0 0 9px #8fe3ff;animation:pl-ember 8.5s ease-in-out infinite;animation-delay:1s"></span>
+        <span aria-hidden="true" style="position:absolute;left:70%;top:58%;width:2px;height:2px;border-radius:999px;background:#cdbcff;box-shadow:0 0 9px #cdbcff;animation:pl-ember 9.5s ease-in-out infinite;animation-delay:5.2s"></span>
+        <span aria-hidden="true" style="position:absolute;left:58%;top:70%;width:3px;height:3px;border-radius:999px;background:#8fe3ff;box-shadow:0 0 9px #8fe3ff;animation:pl-ember 6.8s ease-in-out infinite;animation-delay:3.8s"></span>
+      </div>
+
+      <div data-m-labels="" style="flex:1 1 220px;max-width:280px;min-width:0;display:flex;flex-direction:column;gap:17px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="width:7px;height:7px;border-radius:999px;background:#8fe3ff;box-shadow:0 0 14px rgba(143,227,255,.9)"></span>
+          <span style="font-family:'Sometype Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.18em;color:rgba(143,227,255,.7)">AI only</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="height:1px;flex:1;min-width:24px;background:linear-gradient(90deg,rgba(143,227,255,.36),rgba(143,227,255,.06))"></span>
+          <span style="font-family:'Sometype Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.72);white-space:nowrap">Speed</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="height:1px;flex:1;min-width:24px;background:linear-gradient(90deg,rgba(143,227,255,.36),rgba(143,227,255,.06))"></span>
+          <span style="font-family:'Sometype Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.72);white-space:nowrap">Scale</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span style="height:1px;flex:1;min-width:24px;background:linear-gradient(90deg,rgba(143,227,255,.36),rgba(143,227,255,.06))"></span>
+          <span style="font-family:'Sometype Mono',monospace;font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:rgba(255,255,255,.72);white-space:nowrap">Always on</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.09);border-radius:20px;overflow:hidden">
+      <div style="background:#0b0b0f;padding:clamp(22px,3vw,32px)">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px;font-family:'Sometype Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,153,.7)"><span style="width:6px;height:6px;border-radius:999px;background:#ffff99"></span>01 · Human only</div>
+        <h3 style="margin:0 0 10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;font-weight:650;letter-spacing:-.03em;color:#fff">A ceiling.</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.56)">Brilliant judgement, but every extra unit of output costs another hire. Growth stays linear — and capped by hours.</p>
+      </div>
+      <div style="background:#0b0b0f;padding:clamp(22px,3vw,32px)">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:18px;font-family:'Sometype Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:rgba(143,227,255,.7)"><span style="width:6px;height:6px;border-radius:999px;background:#8fe3ff"></span>02 · AI only</div>
+        <h3 style="margin:0 0 10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;font-weight:650;letter-spacing:-.03em;color:#fff">A leak.</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.56)">Fast, cheap and confident — but nobody owns the outcome. Mistakes don’t stay small; they scale at machine speed.</p>
+      </div>
+      <div style="position:relative;background:linear-gradient(180deg,rgba(255,255,153,.09),rgba(143,227,255,.07)),#0b0b0f;padding:clamp(22px,3vw,32px)">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px">
+          <span style="display:flex;align-items:center;gap:8px;font-family:'Sometype Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.16em;color:rgba(255,255,255,.72)"><span style="width:6px;height:6px;border-radius:999px;background:linear-gradient(90deg,#ffff99,#8fe3ff)"></span>03 · Human + AI</span>
+          <span style="font-family:'Sometype Mono',monospace;font-size:9px;text-transform:uppercase;letter-spacing:.14em;color:#0b0b10;background:linear-gradient(90deg,#ffff99,#8fe3ff);border-radius:999px;padding:4px 9px;white-space:nowrap">Our bet</span>
+        </div>
+        <h3 style="margin:0 0 10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;font-weight:650;letter-spacing:-.03em;color:#fff">A flywheel.</h3>
+        <p style="margin:0;font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.62)">People set the direction and sign off. AI carries the volume. Capacity compounds without headcount — and the gap widens every quarter.</p>
+      </div>
+    </div>
+
+    <p style="margin:30px 0 0;text-align:center;font-family:'Shantell Sans',cursive;font-size:clamp(18px,2.2vw,24px);line-height:1.35;color:rgba(255,255,255,.52)">Two models optimize for cost. <span style="color:#fff">One compounds.</span></p>
+  </div>
+</section>
 
 <!-- THE IDEA: motion explainer -->
 <section id="idea" data-screen-label="The idea" style="position:relative;padding:clamp(80px,10vw,144px) 24px">

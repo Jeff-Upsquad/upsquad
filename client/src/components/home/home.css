@@ -21,16 +21,25 @@ html{scroll-behavior:smooth}
 @keyframes hm-orbit{from{transform:rotate(var(--a)) translateX(var(--r)) rotate(calc(-1 * var(--a)))}to{transform:rotate(calc(var(--a) + 360deg * var(--d))) translateX(var(--r)) rotate(calc(-1 * var(--a) - 360deg * var(--d)))}}
 @keyframes hm-dash{to{stroke-dashoffset:-12}}
 @keyframes hm-bar{from{width:0%}to{width:100%}}
+@keyframes hm-seam{0%,100%{opacity:.62}50%{opacity:1}}
+@keyframes hm-matrix{from{background-position:0 0,0 0}to{background-position:0 -28px,0 0}}
+@keyframes hm-ember{0%{transform:translateY(16px) scale(.5);opacity:0}25%{opacity:.9}100%{transform:translateY(-96px) scale(1);opacity:0}}
+@keyframes hm-scan{0%{transform:translateY(-110%)}100%{transform:translateY(560%)}}
+@keyframes hm-drift{from{background-position:0 0}to{background-position:0 -24px}}
+@keyframes hm-breathe{from{transform:scale(1.06)}to{transform:scale(1.076)}}
 @media (max-width:760px){[data-m-hide]{display:none!important}[data-m-pad]{padding-left:20px!important;padding-right:20px!important}[data-m-app]{grid-template-columns:minmax(0,1fr)!important}[data-m-app]>div:first-child{display:none!important}[data-m-w]{width:auto!important}[data-m-agent]{left:50%!important}}
 @media (max-width:860px){[data-m-static]{position:static!important}}
+@media (max-width:980px){[data-m-figure]{order:-1;flex:0 0 100%!important;width:min(70vw,380px)!important;margin:0 auto!important}[data-m-labels]{flex:1 1 42%!important;max-width:none!important}[data-m-head]{justify-content:flex-start!important}}
+@media (max-width:640px){[data-m-labels]{flex:1 1 100%!important}}
 @media (max-width:420px){[data-m-agent]{left:44%!important}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important}}
 .hm-root{font-feature-settings:normal}
 .hm-root :where(h1,h2,h3,h4,h5,h6){font-family:inherit;font-weight:bold;color:inherit;letter-spacing:inherit;line-height:inherit}
 .hm-root :where(svg){display:inline;vertical-align:baseline}
 .hm-h0:hover { transform:translateY(-2px) !important; box-shadow:0 16px 30px -14px rgba(10,10,20,.65) !important }
-.hm-h1:hover { transform:translateY(-2px) !important }
+.hm-h1:hover { background:rgba(255,255,255,.12) !important; border-color:rgba(255,255,255,.3) !important }
 .hm-h2:hover { transform:translateY(-2px) !important }
-.hm-h3:hover { background:rgba(0,0,0,.05) !important }
-.hm-h4:hover { transform:translateY(-4px) !important; border-color:rgba(255,255,255,.2) !important }
-.hm-h5:hover { transform:translateY(-6px) !important; box-shadow:0 26px 60px -26px rgba(0,0,0,.28) !important }
+.hm-h3:hover { transform:translateY(-2px) !important }
+.hm-h4:hover { background:rgba(0,0,0,.05) !important }
+.hm-h5:hover { transform:translateY(-4px) !important; border-color:rgba(255,255,255,.2) !important }
+.hm-h6:hover { transform:translateY(-6px) !important; box-shadow:0 26px 60px -26px rgba(0,0,0,.28) !important }
