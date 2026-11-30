@@ -1,16 +1,17 @@
-import { Plus_Jakarta_Sans, Inter, Sometype_Mono, Shantell_Sans } from 'next/font/google'
+import localFont from 'next/font/local'
+import { Inter } from 'next/font/google'
 
-// Fonts from the "upsquad Landing" design: Plus Jakarta Sans headings, Inter body,
-// Sometype Mono labels, Shantell Sans for hand-drawn accents.
-const display = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '600', '700', '800'], style: ['normal', 'italic'], variable: '--hm-display' })
-const body = Inter({ subsets: ['latin'], variable: '--hm-body' })
-const hand = Shantell_Sans({ subsets: ['latin'], weight: ['400', '500'], variable: '--hm-hand' })
-const mono = Sometype_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--hm-mono' })
+// Typography follows the reference design: Geist for site copy (self-hosted,
+// variable 100–900) and Inter for the in-product UI mockups.
+const site = localFont({
+  src: './fonts/geist-latin.woff2',
+  weight: '100 900',
+  style: 'normal',
+  variable: '--sb-site-font',
+  display: 'swap',
+})
+const ui = Inter({ subsets: ['latin'], variable: '--sb-ui-font', display: 'swap' })
 
 export default function SquadBooksLayout({ children }) {
-  return (
-    <div className={`${display.variable} ${body.variable} ${hand.variable} ${mono.variable}`}>
-      {children}
-    </div>
-  )
+  return <div className={`${site.variable} ${ui.variable}`}>{children}</div>
 }
