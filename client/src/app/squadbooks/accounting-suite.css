@@ -2209,6 +2209,14 @@
   fill: var(--g600);
 }
 
+.sb-lf-sources {
+  display: contents;
+}
+
+.sb-lf-rail {
+  display: none;
+}
+
 .sb-lf-src {
   position: absolute;
   left: 6%;
@@ -2450,6 +2458,23 @@
   color: var(--g500);
 }
 
+@keyframes sb-lf-rail {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    top: calc(100% - 6px);
+    opacity: 0;
+  }
+}
+
 /* ------------------------------------------------------------- animation */
 
 .sb-dz {
@@ -2674,11 +2699,52 @@
   .sb-lf-lines {
     display: none;
   }
+  .sb-lf-sources {
+    position: relative;
+    display: grid;
+    gap: 10px;
+    padding-left: 30px;
+    margin-bottom: 26px;
+  }
   .sb-lf-src {
-    position: static;
+    position: relative;
     width: 100%;
     height: auto;
     padding: 13px 16px;
+  }
+  .sb-lf-src::before {
+    content: '';
+    position: absolute;
+    left: -22px;
+    top: 50%;
+    width: 22px;
+    height: 1px;
+    background: repeating-linear-gradient(90deg, var(--g300) 0 3px, transparent 3px 6px);
+  }
+  .sb-lf-rail {
+    position: absolute;
+    left: 8px;
+    top: 30px;
+    bottom: -26px;
+    display: block;
+    width: 1px;
+    background: repeating-linear-gradient(var(--g300) 0 4px, transparent 4px 8px);
+  }
+  .sb-lf-rail i {
+    position: absolute;
+    left: 50%;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    border-radius: 50%;
+    background: var(--g800);
+    animation: sb-lf-rail 2.4s linear infinite;
+  }
+  .sb-lf-rail i:nth-child(2) {
+    animation-delay: 0.8s;
+  }
+  .sb-lf-rail i:nth-child(3) {
+    animation-delay: 1.6s;
   }
   .sb-lf-ledger {
     position: relative;
@@ -2696,15 +2762,6 @@
     position: static;
     justify-self: start;
     margin-top: 4px;
-  }
-  .sb-lf-ledger::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: -16px;
-    width: 1px;
-    height: 12px;
-    background: repeating-linear-gradient(var(--g300) 0 3px, transparent 3px 6px);
   }
 }
 
@@ -2868,7 +2925,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .sb-lf-dot {
+  .sb-lf-dot,
+  .sb-lf-rail i {
     display: none;
   }
   .sb-root *,

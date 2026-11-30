@@ -1048,18 +1048,25 @@ function LedgerFlow() {
           ))}
         </svg>
 
-        {FLOW_SOURCES.map((s) => (
-          <article className="sb-lf-src" key={s.id} style={{ '--t': s.top }}>
-            <span className={`sb-lf-ico is-${s.state}`}>
-              <Ico name={s.icon} size={16} />
-            </span>
-            <div className="sb-lf-src-copy">
-              <b>{s.name}</b>
-              <span>{s.meta}</span>
-            </div>
-            <i className={`sb-lf-state is-${s.state}`} aria-hidden="true" />
-          </article>
-        ))}
+        <div className="sb-lf-sources">
+          {FLOW_SOURCES.map((s) => (
+            <article className="sb-lf-src" key={s.id} style={{ '--t': s.top }}>
+              <span className={`sb-lf-ico is-${s.state}`}>
+                <Ico name={s.icon} size={16} />
+              </span>
+              <div className="sb-lf-src-copy">
+                <b>{s.name}</b>
+                <span>{s.meta}</span>
+              </div>
+              <i className={`sb-lf-state is-${s.state}`} aria-hidden="true" />
+            </article>
+          ))}
+          <span className="sb-lf-rail" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+        </div>
 
         <article className="sb-lf-ledger">
           <div className="sb-lf-ledger-head">
