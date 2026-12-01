@@ -985,7 +985,6 @@ const OPP_TABS = [
   { key: 'closed', label: 'Closed' },
 ]
 
-const OPP_TINTS = ['purple', 'blue', 'amber', 'green']
 
 function OpportunitiesScreen({ enabled, partnerStatus, opportunities, onApprove, onOpen }) {
   const [tab, setTab] = useState('all')
@@ -1083,7 +1082,7 @@ function OpportunitiesScreen({ enabled, partnerStatus, opportunities, onApprove,
         </div>
       ) : (
         <div className="shd-opp-list">
-          {visible.map((item, index) => {
+          {visible.map((item) => {
             const initials = item.brand
               .split(' ')
               .slice(0, 2)
@@ -1105,7 +1104,7 @@ function OpportunitiesScreen({ enabled, partnerStatus, opportunities, onApprove,
               >
                 <div className="shd-opp-body">
                   <div className="shd-opp-head">
-                    <span className={`shd-opp-tile shd-tint--${OPP_TINTS[index % OPP_TINTS.length]}`} aria-hidden="true">
+                    <span className={`shd-opp-tile shd-tint--${odTintFor(item.brand)}`} aria-hidden="true">
                       {initials}
                     </span>
                     <div className="shd-opp-head-text">
@@ -1490,174 +1489,517 @@ function JobDetail({ job, offers = [], onOpenOffer, onBack, onApply, onDecline }
   )
 }
 
+/* ── opportunity detail ────────────────────────────────────────────────
+   Mirrors the real SquadHire talent detail
+   (frontend/src/components/subscriptions/TalentOpportunityDetail.tsx and
+   SubscriptionCardContent.tsx with hideIdentity + polishedSections):
+   tinted header with the Type / Plan facts strip, "Engagement details"
+   sub-cards, Payment card, the bordered secondary block, and the Your offer
+   rail (sticky on desktop, fixed action bar on phones). */
+
+const OD_TINTS = ['purple', 'blue', 'orange', 'green', 'pink', 'amber']
+
+function odTintFor(seed) {
+  let hash = 0
+  for (let i = 0; i < seed.length; i += 1) hash = (hash << 5) - hash + seed.charCodeAt(i)
+  return OD_TINTS[Math.abs(hash) % OD_TINTS.length]
+}
+
+const OD_WEEK = ['mo', 'tu', 'we', 'th', 'fr', 'sa', 'su']
+
+function odWeekIndex(day) {
+  const index = OD_WEEK.indexOf(String(day).trim().slice(0, 2).toLowerCase())
+  return index === -1 ? OD_WEEK.length : index
+}
+
+function odIsWeekend(day) {
+  const index = odWeekIndex(day)
+  return index === 5 || index === 6
+}
+
+function odExpiry(days) {
+  const label = new Intl.RelativeTimeFormat('en', { numeric: 'auto' }).format(days, 'day')
+  return `Expires ${label}`
+}
+
+function OdIcon({ name }) {
+  const body = {
+    clock: (
+      <>
+        <circle cx="10" cy="10" r="7" />
+        <path strokeLinecap="round" d="M10 6v4l2.5 2" />
+      </>
+    ),
+    clipboard: (
+      <>
+        <rect x="5" y="4" width="10" height="13" rx="1.5" />
+        <path strokeLinecap="round" d="M8 4h4v2H8z M8 9h4 M8 12h4" />
+      </>
+    ),
+    money: (
+      <>
+        <circle cx="10" cy="10" r="7.5" />
+        <path
+          strokeLinecap="round"
+          d="M10 6v8 M12.5 7.5c-.8-.8-2-1-3-.5-1.2.5-1.2 2 0 2.5l2 .8c1.2.5 1.2 2 0 2.5-1 .5-2.2.3-3-.5"
+        />
+      </>
+    ),
+    calendar: (
+      <>
+        <rect x="3.5" y="5" width="13" height="11" rx="1.5" />
+        <path strokeLinecap="round" d="M3.5 9h13 M7 3.5v3 M13 3.5v3" />
+      </>
+    ),
+    briefcase: (
+      <>
+        <rect x="3" y="6" width="14" height="10" rx="1.5" />
+        <path strokeLinecap="round" d="M7.5 6V4.5h5V6 M3 10h14" />
+      </>
+    ),
+    globe: (
+      <>
+        <circle cx="10" cy="10" r="7.5" />
+        <path strokeLinecap="round" d="M2.5 10h15 M10 2.5c2.5 2.5 2.5 12.5 0 15 M10 2.5c-2.5 2.5-2.5 12.5 0 15" />
+      </>
+    ),
+    speech: (
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M4 5.5h12a1.5 1.5 0 011.5 1.5v6a1.5 1.5 0 01-1.5 1.5H9l-3 2.5v-2.5H4A1.5 1.5 0 012.5 13V7A1.5 1.5 0 014 5.5z"
+      />
+    ),
+    sparkles: (
+      <path
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        d="M9.5 3.5l1.2 3.3 3.3 1.2-3.3 1.2-1.2 3.3-1.2-3.3L5 8l3.3-1.2 1.2-3.3zM17 13l.8 2.2 2.2.8-2.2.8L17 19l-.8-2.2-2.2-.8 2.2-.8L17 13z"
+      />
+    ),
+    box: (
+      <path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+    ),
+  }
+  return (
+    <svg
+      viewBox={name === 'box' ? '0 0 24 24' : '0 0 20 20'}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden="true"
+    >
+      {body[name]}
+    </svg>
+  )
+}
+
+function OdLabel({ icon, tone, children }) {
+  return (
+    <p className={`shd-od-label${tone ? ` shd-od-label--${tone}` : ''}`}>
+      {icon ? (
+        <span className="shd-od-label-icon" aria-hidden="true">
+          {icon}
+        </span>
+      ) : null}
+      {children}
+    </p>
+  )
+}
+
+function OdMatchChip({ label, matched }) {
+  return (
+    <span
+      className={`shd-od-match ${matched ? 'is-in' : 'is-out'}`}
+      title={matched ? 'In your profile' : 'Not in your profile'}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true">
+        {matched ? (
+          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+        ) : (
+          <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
+        )}
+      </svg>
+      {label}
+    </span>
+  )
+}
+
+function OdMatchGroup({ label, items }) {
+  if (!items || items.length === 0) return null
+  return (
+    <div className="shd-od-matchgroup">
+      <p className="shd-od-group-label">{label}</p>
+      <div className="shd-od-chips">
+        {items.map((entry) => (
+          <OdMatchChip key={entry.label} label={entry.label} matched={entry.matched} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function OpportunityDetailPage({ item, onBack, onAccept, onDecline, onQuote }) {
+  const [bidOpen, setBidOpen] = useState(false)
   const [quote, setQuote] = useState('')
+
+  const isAssignment = item.type === 'assignment'
+  const pending = item.status === 'pending'
+  const tint = odTintFor(item.brand)
+  const days = [...(item.workingDays || [])].sort((a, b) => odWeekIndex(a) - odWeekIndex(b))
+  const weekdayDays = days.filter((day) => !odIsWeekend(day))
+  const weekendDays = days.filter(odIsWeekend)
+  const deliverables = item.deliverableItems || []
+  const match = item.match || {}
+  const countries = match.countries || []
+  const regions = match.regions || []
+  const languages = match.languages || []
+  const hasMatch = countries.length + regions.length + languages.length > 0
+  const additional = item.additional || []
+  const clientLinks = item.clientLinks || []
+  const bidsLeft = item.bidsLeft ?? 3
+
+  const statusBadge =
+    item.status === 'responded' ? (
+      <Badge tone="green">Accepted</Badge>
+    ) : item.status === 'closed' ? (
+      <Badge tone="gray">Closed</Badge>
+    ) : (
+      <Badge tone="yellow">Awaiting your response</Badge>
+    )
+
+  const budgetLine = [
+    item.assignment?.duration ? `Duration: ${item.assignment.duration}` : '',
+    item.assignment?.start ? `Starts ${item.assignment.start}` : '',
+    item.assignment?.deadline ? `Due ${item.assignment.deadline}` : '',
+  ]
+    .filter(Boolean)
+    .join('  ·  ')
+
+  const openBid = () => {
+    setQuote(item.priceAmount ? String(item.priceAmount) : '')
+    setBidOpen(true)
+  }
+
+  const submitBid = () => {
+    if (!quote.trim()) return
+    onQuote(quote)
+    setBidOpen(false)
+  }
 
   return (
     <>
       <button type="button" className="shd-back" onClick={onBack}>
-        ← Back to opportunities
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+        </svg>
+        Back to opportunities
       </button>
 
-      <div className="shd-opp-detail">
-        <article className="shd-opp-detail-card">
-          <header className="shd-opp-detail-head shd-tint--purple">
-            <span className="shd-job-icon" aria-hidden="true">
-              <Icon name="briefcase" />
-            </span>
-            <div className="shd-opp-detail-headtext">
-              <div className="shd-opp-detail-top">
-                <span className="shd-opp-type">{item.type}</span>
-                <Badge tone="yellow">Awaiting your response</Badge>
+      <div className="shd-od">
+        <article className="shd-od-card">
+          <header className={`shd-od-head shd-od-tint--${tint}`}>
+            <span className="shd-od-glow" aria-hidden="true" />
+            <div className="shd-od-headrow">
+              <span className="shd-od-tile" aria-hidden="true">
+                <OdIcon name="box" />
+              </span>
+              <div className="shd-od-headtext">
+                <div className="shd-od-top">
+                  <p className="shd-od-type">{item.type}</p>
+                  <span className="shd-od-status">{statusBadge}</span>
+                </div>
+                <h1>{item.brand}</h1>
               </div>
-              <h1>{item.brand}</h1>
             </div>
+            <dl className="shd-od-facts">
+              <div>
+                <dt>Type</dt>
+                <dd>{item.title}</dd>
+              </div>
+              <div>
+                <dt>Plan name</dt>
+                <dd>{item.plan || '—'}</dd>
+              </div>
+            </dl>
           </header>
 
-          <div className="shd-opp-typeplan">
-            <div>
-              <dt>Type</dt>
-              <dd>{item.type === 'assignment' ? 'Assignment' : 'Subscription'}</dd>
-            </div>
-            <div>
-              <dt>Plan name</dt>
-              <dd>{item.title}</dd>
-            </div>
-          </div>
+          <div className="shd-od-body">
+            <div className="shd-od-stack">
+              <section className="shd-od-sec">
+                <OdLabel icon={<OdIcon name="briefcase" />} tone="ink">
+                  Engagement details
+                </OdLabel>
+                <div className="shd-od-sub">
+                  {!isAssignment ? (
+                    <div className="shd-od-hours">
+                      <p className="shd-od-sublabel">
+                        <span aria-hidden="true">
+                          <OdIcon name="clock" />
+                        </span>
+                        Work commitment
+                      </p>
+                      <div className="shd-od-hours-grid">
+                        <div className="shd-od-hours-main">
+                          <span className="shd-od-k">Daily commitment</span>
+                          <span className="shd-od-v-lg">{item.dailyCommitment || item.hours}</span>
+                        </div>
+                        {item.weeklyTotal || item.monthlyTotal ? (
+                          <div className="shd-od-hours-totals">
+                            {item.weeklyTotal ? (
+                              <div>
+                                <span>Weekly total</span>
+                                <span>{item.weeklyTotal}</span>
+                              </div>
+                            ) : null}
+                            {item.monthlyTotal ? (
+                              <div>
+                                <span>Monthly total</span>
+                                <span>{item.monthlyTotal}</span>
+                              </div>
+                            ) : null}
+                          </div>
+                        ) : null}
+                      </div>
+                    </div>
+                  ) : null}
 
-          <div className="shd-opp-detail-body">
-            {item.type === 'assignment' ? (
-              <div className="shd-opp-group">
-                <span className="shd-opp-group-label">
-                  <Icon name="briefcase" /> Assignment details
-                </span>
-                <div className="shd-opp-brief shd-opp-brief--plain">
-                  <dl className="shd-opp-commit shd-opp-commit--two">
-                    <div>
-                      <dt>Start date</dt>
-                      <dd>{item.assignment.start}</dd>
+                  {item.deliverables || deliverables.length ? (
+                    <div className="shd-od-deliv">
+                      <p className="shd-od-sublabel">
+                        <span aria-hidden="true">
+                          <OdIcon name="clipboard" />
+                        </span>
+                        Deliverables
+                      </p>
+                      {item.deliverables ? <p className="shd-od-deliv-text">{item.deliverables}</p> : null}
+                      {deliverables.length ? (
+                        <ul className="shd-od-deliv-list">
+                          {deliverables.map((entry) => (
+                            <li key={entry.label}>
+                              <i aria-hidden="true" />
+                              <span>
+                                <b>{entry.label}</b>
+                                {entry.description ? <em>{entry.description}</em> : null}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : null}
                     </div>
-                    <div>
-                      <dt>Deadline</dt>
-                      <dd>{item.assignment.deadline}</dd>
-                    </div>
-                    <div>
-                      <dt>Duration</dt>
-                      <dd>{item.assignment.duration}</dd>
-                    </div>
-                    <div>
-                      <dt>Total hours</dt>
-                      <dd>{item.dailyCommitment}</dd>
-                    </div>
-                  </dl>
+                  ) : null}
                 </div>
-              </div>
-            ) : (
-              <div className="shd-opp-group">
-                <span className="shd-opp-group-label">
-                  <Icon name="briefcase" /> Engagement details
-                </span>
-                <div className="shd-opp-brief shd-opp-brief--gray">
-                  <span className="shd-opp-brief-label">Work commitment</span>
-                  <dl className="shd-opp-commit">
-                    <div>
-                      <dt>Daily commitment</dt>
-                      <dd>{item.dailyCommitment}</dd>
+              </section>
+
+              {item.requestQuote || item.priceAmount ? (
+                <section className="shd-od-pay">
+                  <OdLabel icon={<OdIcon name="money" />} tone="green">
+                    {isAssignment ? 'Project budget' : 'Payment'}
+                  </OdLabel>
+                  <p className="shd-od-price">
+                    {item.requestQuote ? 'Request quote' : fmt(item.priceAmount)}
+                    {!isAssignment && !item.requestQuote ? <span> /month</span> : null}
+                  </p>
+                  {item.requestQuote ? (
+                    <p className="shd-od-paynote">
+                      No fixed price has been set. Submit your monthly quote to express interest.
+                    </p>
+                  ) : null}
+                  {isAssignment && budgetLine ? <p className="shd-od-meta">{budgetLine}</p> : null}
+                </section>
+              ) : null}
+
+              <div className="shd-od-secondary">
+                {!isAssignment && days.length ? (
+                  <div>
+                    <OdLabel icon={<OdIcon name="calendar" />}>Working days</OdLabel>
+                    <div className="shd-od-chips">
+                      {weekdayDays.map((day) => (
+                        <span key={day} className="shd-od-chip">
+                          {day}
+                        </span>
+                      ))}
+                      {weekendDays.length ? (
+                        <>
+                          {weekdayDays.length ? <span className="shd-od-rule" aria-hidden="true" /> : null}
+                          <span className="shd-od-weekend">Weekend</span>
+                          {weekendDays.map((day) => (
+                            <span key={day} className="shd-od-chip">
+                              {day}
+                            </span>
+                          ))}
+                        </>
+                      ) : null}
                     </div>
-                    <div>
-                      <dt>Weekly total</dt>
-                      <dd>{item.weeklyTotal}</dd>
+                  </div>
+                ) : null}
+
+                {item.businessNature || item.about || clientLinks.length ? (
+                  <div>
+                    <OdLabel icon={<OdIcon name="briefcase" />}>About the client</OdLabel>
+                    <div className="shd-od-about">
+                      {item.businessNature ? (
+                        <p>
+                          <span>Nature of business:</span> <b>{item.businessNature}</b>
+                        </p>
+                      ) : null}
+                      {item.location ? (
+                        <p>
+                          <span>Location of business:</span> <b>{item.location}</b>
+                        </p>
+                      ) : null}
+                      {item.about ? <p className="shd-od-about-note">{item.about}</p> : null}
+                      {clientLinks.length ? (
+                        <div className="shd-od-links">
+                          {clientLinks.map((link) => (
+                            <a
+                              key={link.url}
+                              className="shd-od-link"
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {link.label} ↗
+                            </a>
+                          ))}
+                        </div>
+                      ) : null}
                     </div>
-                    <div>
-                      <dt>Monthly total</dt>
-                      <dd>{item.monthlyTotal}</dd>
+                  </div>
+                ) : null}
+
+                {hasMatch ? (
+                  <div>
+                    <OdLabel icon={<OdIcon name="globe" />}>Location &amp; language</OdLabel>
+                    <div className="shd-od-matchgroups">
+                      <OdMatchGroup label="Country" items={countries} />
+                      <OdMatchGroup label="State / region" items={regions} />
+                      <OdMatchGroup label="Language" items={languages} />
                     </div>
-                  </dl>
-                </div>
+                  </div>
+                ) : null}
+
+                {!hasMatch && item.languages?.length ? (
+                  <div>
+                    <OdLabel icon={<OdIcon name="speech" />}>
+                      {item.languages.length === 1 ? 'Language' : 'Languages'}
+                    </OdLabel>
+                    <div className="shd-od-chips">
+                      {item.languages.map((language) => (
+                        <span key={language} className="shd-od-chip shd-od-chip--plain">
+                          {language}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+
+                {additional.length ? (
+                  <div>
+                    <div className="shd-od-reqhead">
+                      <OdLabel icon={<OdIcon name="sparkles" />}>Additional requirements</OdLabel>
+                      <span className="shd-od-optional">Optional</span>
+                    </div>
+                    <div className="shd-od-matchgroups">
+                      {additional.map((group) => (
+                        <OdMatchGroup key={group.label} label={group.label} items={group.items} />
+                      ))}
+                    </div>
+                    <p className="shd-od-note">Nice-to-haves from the client — not required to accept this card.</p>
+                  </div>
+                ) : null}
+
+                {hasMatch || additional.length ? (
+                  <div className="shd-od-legend">
+                    <span>
+                      <i className="is-in" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                        </svg>
+                      </i>
+                      In your profile
+                    </span>
+                    <span>
+                      <i className="is-out" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6L6 18" />
+                        </svg>
+                      </i>
+                      Not in your profile
+                    </span>
+                  </div>
+                ) : null}
+
+                {typeof item.expiresInDays === 'number' ? (
+                  <p className="shd-od-expires">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    {odExpiry(item.expiresInDays)}
+                  </p>
+                ) : null}
               </div>
-            )}
-
-            <div className="shd-opp-brief shd-opp-brief--yellow">
-              <span className="shd-opp-brief-label">Deliverables</span>
-              <p>{item.deliverables || 'No specific deliverables'}</p>
             </div>
-
-            <div className="shd-opp-brief shd-opp-brief--green">
-              <span className="shd-opp-brief-label">Payment</span>
-              <p className="shd-opp-payment">{item.priceLabel}</p>
-            </div>
-
-            {item.workingDays?.length ? (
-              <div className="shd-opp-group">
-                <span className="shd-opp-group-label">
-                  <Icon name="dashboard" /> Working days
-                </span>
-                <div className="shd-opp-days">
-                  {item.workingDays.map((day) => (
-                    <span key={day}>{day}</span>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-
-            <div className="shd-opp-group">
-              <span className="shd-opp-group-label">
-                <Icon name="user" /> About the client
-              </span>
-              <div className="shd-opp-brief shd-opp-brief--plain">
-                <p>
-                  <b>Nature of business:</b> {item.businessNature}
-                </p>
-                <p className="shd-opp-about">{item.about || item.note}</p>
-              </div>
-            </div>
-
-            <div className="shd-opp-group">
-              <span className="shd-opp-group-label">
-                <Icon name="briefcase" /> Location &amp; language
-              </span>
-              <div className="shd-opp-brief shd-opp-brief--plain">
-                <p>
-                  <b>Location:</b> {item.location}
-                </p>
-                <p>
-                  <b>Languages:</b> {item.languages?.join(', ')}
-                </p>
-                <p className="shd-opp-about">{item.note}</p>
-              </div>
-            </div>
-
-            {item.type === 'assignment' ? (
-              <label className="shd-field">
-                <span className="shd-field-label">Your quote (₹)</span>
-                <input
-                  className="shd-input"
-                  inputMode="numeric"
-                  value={quote}
-                  onChange={(event) => setQuote(event.target.value)}
-                  placeholder="e.g. 18000"
-                />
-              </label>
-            ) : null}
           </div>
         </article>
 
-        <aside className="shd-opp-detail-aside">
-          <p className="shd-small shd-muted">Your offer</p>
-          <h3>{item.brand}</h3>
-          <p className="shd-small shd-muted">Review the brief and confirm your response.</p>
-          <div className="shd-opp-detail-actions">
-            <Btn variant="ghost" onClick={onDecline}>
-              Decline
-            </Btn>
-            {item.type === 'assignment' ? (
-              <Btn onClick={() => onQuote(quote)}>Submit bid</Btn>
-            ) : (
-              <Btn onClick={onAccept}>Accept</Btn>
-            )}
+        <aside className="shd-od-rail">
+          <div className="shd-od-rail-head">
+            <p className="shd-od-rail-eyebrow">Your offer</p>
+            <h2>{item.brand}</h2>
+            <p className="shd-od-rail-copy">Review the brief and confirm your response.</p>
           </div>
+          {pending ? (
+            <>
+              <p className="shd-od-bids">Bids left on this card: {bidsLeft}/3</p>
+              <div className="shd-od-actions">
+                <Btn variant="ghost" size="sm" onClick={onDecline}>
+                  Decline
+                </Btn>
+                <Btn variant="outline" size="sm" onClick={openBid}>
+                  {isAssignment ? 'Counter-offer' : 'Bid'} ({bidsLeft} left)
+                </Btn>
+                <Btn size="sm" onClick={onAccept}>
+                  Accept
+                </Btn>
+              </div>
+            </>
+          ) : (
+            <p className="shd-od-rail-copy">This offer has already been responded to or closed.</p>
+          )}
         </aside>
       </div>
+
+      <Modal
+        open={bidOpen}
+        title={isAssignment ? 'Counter the offer' : 'Place your bid'}
+        onClose={() => setBidOpen(false)}
+        footer={
+          <>
+            <Btn variant="ghost" size="sm" onClick={() => setBidOpen(false)}>
+              Cancel
+            </Btn>
+            <Btn size="sm" onClick={submitBid} disabled={!quote.trim()}>
+              {isAssignment ? 'Send counter-offer' : 'Send bid'}
+            </Btn>
+          </>
+        }
+      >
+        <p className="shd-small shd-muted shd-modal-lede">
+          {isAssignment
+            ? 'Name the figure you want for this assignment. The business can accept, decline, or make one final counteroffer.'
+            : 'Name your monthly figure for this subscription. The business can accept, decline, or make one final counteroffer.'}
+        </p>
+        <div className="shd-fields">
+          <Field
+            label="Your amount (₹)"
+            type="number"
+            value={quote}
+            onChange={(event) => setQuote(event.target.value)}
+            placeholder={item.priceAmount ? String(item.priceAmount) : 'e.g. 18000'}
+          />
+        </div>
+      </Modal>
     </>
   )
 }
