@@ -1492,11 +1492,6 @@ function JobDetail({ job, offers = [], onOpenOffer, onBack, onApply, onDecline }
 
 function OpportunityDetailPage({ item, onBack, onAccept, onDecline, onQuote }) {
   const [quote, setQuote] = useState('')
-  const initials = item.brand
-    .split(' ')
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join('')
 
   return (
     <>
@@ -1508,7 +1503,7 @@ function OpportunityDetailPage({ item, onBack, onAccept, onDecline, onQuote }) {
         <article className="shd-opp-detail-card">
           <header className="shd-opp-detail-head shd-tint--purple">
             <span className="shd-job-icon" aria-hidden="true">
-              {initials}
+              <Icon name="briefcase" />
             </span>
             <div className="shd-opp-detail-headtext">
               <div className="shd-opp-detail-top">
@@ -1518,96 +1513,120 @@ function OpportunityDetailPage({ item, onBack, onAccept, onDecline, onQuote }) {
               <h1>{item.brand}</h1>
             </div>
           </header>
-          <div className="shd-opp-detail-body">
-            <dl className="shd-opp-detail-dl">
-              <div>
-                <dt>Type</dt>
-                <dd>{item.type === 'assignment' ? 'Assignment' : 'Subscription'}</dd>
-              </div>
-              <div>
-                <dt>Plan name</dt>
-                <dd>{item.title}</dd>
-              </div>
-            </dl>
-            <h2>{item.title}</h2>
-            <p className="shd-job-meta">{item.plan}</p>
-            <p className="shd-lede">{item.note}</p>
-            <dl className="shd-terms">
-              <div>
-                <dt>Price</dt>
-                <dd>{item.priceLabel}</dd>
-              </div>
-              <div>
-                <dt>Received</dt>
-                <dd>{item.time}</dd>
-              </div>
-            </dl>
 
-            {item.hours ? (
-              <div className="shd-opp-section shd-tone--blue">
-                <span className="shd-section-eyebrow">Work commitment</span>
-                <p>{item.hours}</p>
-              </div>
-            ) : null}
-
-            {item.deliverables ? (
-              <div className="shd-opp-section shd-tone--purple">
-                <span className="shd-section-eyebrow">What you’ll do</span>
-                <p>{item.deliverables}</p>
-              </div>
-            ) : null}
-
-            {item.requirements ? (
-              <div className="shd-opp-section shd-tone--amber">
-                <span className="shd-section-eyebrow">Requirements</span>
-                <p>{item.requirements}</p>
-              </div>
-            ) : null}
-
-            {item.assignment ? (
-              <div className="shd-opp-section">
-                <span className="shd-section-eyebrow">Assignment details</span>
-                <dl className="shd-terms">
-                  <div>
-                    <dt>Start date</dt>
-                    <dd>{item.assignment.start}</dd>
-                  </div>
-                  <div>
-                    <dt>Deadline</dt>
-                    <dd>{item.assignment.deadline}</dd>
-                  </div>
-                  <div>
-                    <dt>Duration</dt>
-                    <dd>{item.assignment.duration}</dd>
-                  </div>
-                </dl>
-              </div>
-            ) : null}
-
-            <div className="shd-opp-section">
-              <span className="shd-section-eyebrow">Client brief</span>
-              {[
-                ['Business nature', item.businessNature],
-                ['Location', item.location],
-                ['Languages', item.languages?.join(', ')],
-              ].some(([, value]) => value) ? (
-                <dl className="shd-terms">
-                  {[
-                    ['Business nature', item.businessNature],
-                    ['Location', item.location],
-                    ['Languages', item.languages?.join(', ')],
-                  ]
-                    .filter(([, value]) => value)
-                    .map(([label, value]) => (
-                      <div key={label}>
-                        <dt>{label}</dt>
-                        <dd>{value}</dd>
-                      </div>
-                    ))}
-                </dl>
-              ) : null}
-              <p className="shd-small shd-muted shd-opp-note">{item.note}</p>
+          <div className="shd-opp-typeplan">
+            <div>
+              <dt>Type</dt>
+              <dd>{item.type === 'assignment' ? 'Assignment' : 'Subscription'}</dd>
             </div>
+            <div>
+              <dt>Plan name</dt>
+              <dd>{item.title}</dd>
+            </div>
+          </div>
+
+          <div className="shd-opp-detail-body">
+            {item.type === 'assignment' ? (
+              <div className="shd-opp-group">
+                <span className="shd-opp-group-label">
+                  <Icon name="briefcase" /> Assignment details
+                </span>
+                <div className="shd-opp-brief shd-opp-brief--plain">
+                  <dl className="shd-opp-commit shd-opp-commit--two">
+                    <div>
+                      <dt>Start date</dt>
+                      <dd>{item.assignment.start}</dd>
+                    </div>
+                    <div>
+                      <dt>Deadline</dt>
+                      <dd>{item.assignment.deadline}</dd>
+                    </div>
+                    <div>
+                      <dt>Duration</dt>
+                      <dd>{item.assignment.duration}</dd>
+                    </div>
+                    <div>
+                      <dt>Total hours</dt>
+                      <dd>{item.dailyCommitment}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            ) : (
+              <div className="shd-opp-group">
+                <span className="shd-opp-group-label">
+                  <Icon name="briefcase" /> Engagement details
+                </span>
+                <div className="shd-opp-brief shd-opp-brief--gray">
+                  <span className="shd-opp-brief-label">Work commitment</span>
+                  <dl className="shd-opp-commit">
+                    <div>
+                      <dt>Daily commitment</dt>
+                      <dd>{item.dailyCommitment}</dd>
+                    </div>
+                    <div>
+                      <dt>Weekly total</dt>
+                      <dd>{item.weeklyTotal}</dd>
+                    </div>
+                    <div>
+                      <dt>Monthly total</dt>
+                      <dd>{item.monthlyTotal}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+            )}
+
+            <div className="shd-opp-brief shd-opp-brief--yellow">
+              <span className="shd-opp-brief-label">Deliverables</span>
+              <p>{item.deliverables || 'No specific deliverables'}</p>
+            </div>
+
+            <div className="shd-opp-brief shd-opp-brief--green">
+              <span className="shd-opp-brief-label">Payment</span>
+              <p className="shd-opp-payment">{item.priceLabel}</p>
+            </div>
+
+            {item.workingDays?.length ? (
+              <div className="shd-opp-group">
+                <span className="shd-opp-group-label">
+                  <Icon name="dashboard" /> Working days
+                </span>
+                <div className="shd-opp-days">
+                  {item.workingDays.map((day) => (
+                    <span key={day}>{day}</span>
+                  ))}
+                </div>
+              </div>
+            ) : null}
+
+            <div className="shd-opp-group">
+              <span className="shd-opp-group-label">
+                <Icon name="user" /> About the client
+              </span>
+              <div className="shd-opp-brief shd-opp-brief--plain">
+                <p>
+                  <b>Nature of business:</b> {item.businessNature}
+                </p>
+                <p className="shd-opp-about">{item.about || item.note}</p>
+              </div>
+            </div>
+
+            <div className="shd-opp-group">
+              <span className="shd-opp-group-label">
+                <Icon name="briefcase" /> Location &amp; language
+              </span>
+              <div className="shd-opp-brief shd-opp-brief--plain">
+                <p>
+                  <b>Location:</b> {item.location}
+                </p>
+                <p>
+                  <b>Languages:</b> {item.languages?.join(', ')}
+                </p>
+                <p className="shd-opp-about">{item.note}</p>
+              </div>
+            </div>
+
             {item.type === 'assignment' ? (
               <label className="shd-field">
                 <span className="shd-field-label">Your quote (₹)</span>
@@ -1632,9 +1651,9 @@ function OpportunityDetailPage({ item, onBack, onAccept, onDecline, onQuote }) {
               Decline
             </Btn>
             {item.type === 'assignment' ? (
-              <Btn onClick={() => onQuote(quote)}>Submit quote</Btn>
+              <Btn onClick={() => onQuote(quote)}>Submit bid</Btn>
             ) : (
-              <Btn onClick={onAccept}>Accept offer</Btn>
+              <Btn onClick={onAccept}>Accept</Btn>
             )}
           </div>
         </aside>

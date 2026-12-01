@@ -1699,6 +1699,146 @@
   color: var(--muted);
 }
 
+/* ----------------------------------------- opportunity detail section cards */
+
+.shd-opp-typeplan {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 0 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.shd-opp-typeplan dt {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.shd-opp-typeplan dd {
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.shd-opp-group {
+  margin-top: 22px;
+}
+.shd-opp-group-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.shd-opp-group-label svg {
+  width: 14px;
+  height: 14px;
+}
+.shd-opp-brief {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.shd-opp-brief + .shd-opp-brief {
+  margin-top: 12px;
+}
+.shd-opp-brief--gray {
+  background: #f5f5f6;
+  border-color: #e7e7ea;
+}
+.shd-opp-brief--yellow {
+  background: #fdfbe4;
+  border-color: #f0eab8;
+}
+.shd-opp-brief--green {
+  background: #f2fbf5;
+  border-color: #cde9da;
+}
+.shd-opp-brief--plain {
+  background: #fff;
+}
+.shd-opp-brief-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.shd-opp-brief p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--body);
+}
+.shd-opp-brief b {
+  color: var(--ink);
+}
+.shd-opp-commit {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+}
+.shd-opp-commit--two {
+  grid-template-columns: 1fr 1fr;
+}
+.shd-opp-commit > div {
+  padding: 10px 14px;
+  border-right: 1px solid var(--line);
+}
+.shd-opp-commit > div:last-child {
+  border-right: 0;
+}
+.shd-opp-commit > div:nth-child(n + 3) {
+  border-top: 1px solid var(--line);
+}
+.shd-opp-commit dt {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+.shd-opp-commit dd {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.shd-opp-payment {
+  font-size: 20px !important;
+  font-weight: 700;
+  color: #1f7e36 !important;
+  letter-spacing: -0.02em;
+}
+.shd-opp-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.shd-opp-days span {
+  padding: 4px 12px;
+  border: 1px solid #e7e7ea;
+  border-radius: 999px;
+  background: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.shd-opp-about {
+  margin-top: 6px;
+  color: var(--muted) !important;
+}
+
 /* --------------------------------------------------- jobs + opportunity pages */
 
 .shd-eyebrow-pill--yellow {
@@ -3471,6 +3611,19 @@
   }
   .shd-opp-detail-top {
     flex-wrap: wrap;
+  }
+  .shd-opp-commit {
+    grid-template-columns: 1fr;
+  }
+  .shd-opp-commit > div {
+    border-right: 0;
+    border-top: 1px solid var(--line);
+  }
+  .shd-opp-commit > div:first-child {
+    border-top: 0;
+  }
+  .shd-opp-typeplan {
+    margin: 0 14px;
   }
   .shd-stepper-card {
     padding: 16px 18px 18px;
