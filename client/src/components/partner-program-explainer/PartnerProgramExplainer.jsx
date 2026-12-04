@@ -573,12 +573,6 @@ function Join({ slide, ctx }) {
       <Build at={2} delay={90}>
         <p className="ppe-note ppe-note--center">{slide.note}</p>
       </Build>
-      <Build at={2} delay={150}>
-        <Link href="/partner-program/squadhire-demo/" className="ppe-demo-link">
-          Walk through the sign-up and dashboard demo
-          <span aria-hidden="true"> →</span>
-        </Link>
-      </Build>
     </div>
   )
 }
