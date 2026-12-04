@@ -162,52 +162,72 @@ function Modes({ slide, ctx }) {
       <SlideHeader slide={slide} />
       <div className="ppe-modes">
         {slide.cards.map((card, i) => (
-          <Build key={card.id} at={i + 1} delay={0}>
-            <article className="ppe-mode">
-              <div className="ppe-mode-top">
-                <span className="ppe-mode-idx">{card.index}</span>
-                <span className="ppe-mode-tag">{card.tag}</span>
-              </div>
-              <h3 className="ppe-mode-title">{card.title}</h3>
-              <p className="ppe-mode-desc">{card.desc}</p>
-              <ul className="ppe-mode-facts">
-                {card.facts.map((fact) => (
-                  <li key={fact}>{fact}</li>
-                ))}
-              </ul>
-              <div className="ppe-mode-foot">
-                <div className="ppe-mini" aria-hidden="true">
-                  {card.mini === 'repeat' ? (
-                    <div className="ppe-rep">
-                      {['W1', 'W2', 'W3', 'W4'].map((week) => (
-                        <span key={week} className="ppe-rep-week">
-                          <i />
-                          <i />
-                          <i />
-                          <b>{week}</b>
-                        </span>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="ppe-once">
-                      <span className="ppe-once-bar" />
-                      <span className="ppe-once-line" />
-                      <span className="ppe-once-end">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="m5 12.5 4.5 4.5L19 7" />
-                        </svg>
-                      </span>
-                    </div>
-                  )}
+          <div className="ppe-mode-col" key={card.id}>
+            <Build at={i + 1} delay={0}>
+              <article className="ppe-mode">
+                <div className="ppe-mode-top">
+                  <span className="ppe-mode-idx">{card.index}</span>
+                  <span className="ppe-mode-tag">{card.tag}</span>
                 </div>
-                <p className="ppe-mini-label">{card.miniLabel}</p>
-              </div>
-              <button type="button" className="ppe-textlink" onClick={() => ctx.goTo(card.target)}>
-                {card.cta}
-                <ArrowUpRight />
-              </button>
-            </article>
-          </Build>
+                <h3 className="ppe-mode-title">{card.title}</h3>
+                <p className="ppe-mode-desc">{card.desc}</p>
+                <ul className="ppe-mode-facts">
+                  {card.facts.map((fact) => (
+                    <li key={fact}>{fact}</li>
+                  ))}
+                </ul>
+                <div className="ppe-mode-foot">
+                  <div className="ppe-mini" aria-hidden="true">
+                    {card.mini === 'repeat' ? (
+                      <div className="ppe-rep">
+                        {['W1', 'W2', 'W3', 'W4'].map((week) => (
+                          <span key={week} className="ppe-rep-week">
+                            <i />
+                            <i />
+                            <i />
+                            <b>{week}</b>
+                          </span>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="ppe-once">
+                        <span className="ppe-once-bar" />
+                        <span className="ppe-once-line" />
+                        <span className="ppe-once-end">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="m5 12.5 4.5 4.5L19 7" />
+                          </svg>
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                  <p className="ppe-mini-label">{card.miniLabel}</p>
+                </div>
+                <button type="button" className="ppe-textlink" onClick={() => ctx.goTo(card.target)}>
+                  {card.cta}
+                  <ArrowUpRight />
+                </button>
+              </article>
+            </Build>
+            {card.id === 'subscription' ? (
+              <Build at={slide.cards.length + 1}>
+                <div className="ppe-subtypes">
+                  <p className="ppe-subtypes-label">{slide.subTypes.label}</p>
+                  <div className="ppe-subtypes-grid">
+                    {slide.subTypes.items.map((item) => (
+                      <button key={item.id} type="button" className="ppe-subtype" onClick={() => ctx.goTo(item.target)}>
+                        <span className="ppe-subtype-head">
+                          <span className="ppe-subtype-title">{item.title}</span>
+                          <ArrowUpRight />
+                        </span>
+                        <span className="ppe-subtype-desc">{item.desc}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </Build>
+            ) : null}
+          </div>
         ))}
       </div>
     </>

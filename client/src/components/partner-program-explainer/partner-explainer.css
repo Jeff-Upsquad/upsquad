@@ -351,10 +351,11 @@
 .ppe-entry {
   display: flex;
   align-items: center;
-  gap: 26px;
-  padding: 14px 16px 14px 20px;
+  gap: 40px;
+  min-width: 248px;
+  padding: 19px 22px 19px 26px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: 16px;
   background: #fff;
   text-align: left;
   box-shadow: var(--shadow-sm);
@@ -368,18 +369,20 @@
 .ppe-entry-text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 .ppe-entry-title {
-  font: 500 15px/1.15 var(--site);
+  font: 500 18px/1.15 var(--site);
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 .ppe-entry-hint {
-  font: 400 11.5px/1.3 var(--site);
+  font: 400 12.5px/1.3 var(--site);
   color: var(--g500);
 }
 .ppe-entry .ppe-ico {
+  width: 16px;
+  height: 16px;
   color: var(--g500);
   transition: transform 0.25s var(--ease), color 0.25s;
 }
@@ -501,6 +504,7 @@
 .ppe-modes {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: start;
   gap: clamp(14px, 1.8vw, 22px);
 }
 
@@ -570,6 +574,71 @@
 .ppe-mode-foot {
   margin-top: auto;
   padding-top: clamp(22px, 3vw, 30px);
+}
+
+/* Two subscription types, as boxes under the Subscription card. */
+.ppe-mode-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ppe-subtypes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ppe-subtypes-label {
+  padding-left: 4px;
+  font: 500 10.5px/1.2 var(--site);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--g500);
+}
+.ppe-subtypes-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ppe-subtype {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 15px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fdfdfb;
+  text-align: left;
+  transition: transform 0.3s var(--ease), border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+.ppe-subtype:hover {
+  transform: translateY(-1px);
+  border-color: #dbdbd2;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+.ppe-subtype-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ppe-subtype-title {
+  font: 500 15px/1.2 var(--site);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.ppe-subtype-desc {
+  font: 400 12.5px/1.45 var(--site);
+  color: var(--g600);
+}
+.ppe-subtype .ppe-ico {
+  flex: none;
+  color: var(--g500);
+  transition: transform 0.25s var(--ease), color 0.25s;
+}
+.ppe-subtype:hover .ppe-ico {
+  transform: translate(2px, -2px);
+  color: var(--ink);
 }
 
 .ppe-mini {
@@ -1602,6 +1671,41 @@ body.ppe-presenting {
   font-size: 13.5px;
 }
 
+/* Presentation mode: keep the two subscription boxes compact so the slide
+   still fits on a laptop screen. */
+.ppe-stage .ppe-mode-col {
+  gap: 6px;
+}
+.ppe-stage .ppe-subtypes {
+  gap: 6px;
+}
+.ppe-stage .ppe-subtypes-label {
+  font-size: 9.5px;
+}
+.ppe-stage .ppe-subtype {
+  gap: 3px;
+  padding: 8px 10px;
+}
+.ppe-stage .ppe-subtype-title {
+  font-size: 12.5px;
+}
+.ppe-stage .ppe-subtype-desc {
+  font-size: 10.5px;
+  line-height: 1.3;
+}
+.ppe-stage .ppe-mode {
+  padding: clamp(16px, 2.2vh, 26px);
+}
+.ppe-stage .ppe-mode-title {
+  margin-top: 14px;
+}
+.ppe-stage .ppe-mode-facts {
+  margin-top: 14px;
+}
+.ppe-stage .ppe-mode-foot {
+  padding-top: clamp(14px, 2.2vh, 24px);
+}
+
 .ppe-controls {
   position: fixed;
   left: 50%;
@@ -1762,6 +1866,9 @@ body.ppe-presenting {
   .ppe-hero {
     padding-top: 100px;
   }
+  .ppe-subtypes-grid {
+    grid-template-columns: 1fr;
+  }
   .ppe-entries {
     flex-direction: column;
     align-items: stretch;
@@ -1794,10 +1901,20 @@ body.ppe-presenting {
   }
 }
 
+@media (max-height: 820px) {
+  .ppe-stage {
+    padding-top: 82px;
+    padding-bottom: 76px;
+  }
+  .ppe-stage .ppe-head {
+    margin-bottom: 18px;
+  }
+}
+
 @media (max-height: 720px) {
   .ppe-stage {
-    padding-top: 84px;
-    padding-bottom: 82px;
+    padding-top: 76px;
+    padding-bottom: 68px;
   }
   .ppe-stage .ppe-hero {
     padding: 0;
@@ -1812,11 +1929,14 @@ body.ppe-presenting {
   .ppe-stage .ppe-entries {
     margin-top: 26px;
   }
+  .ppe-stage .ppe-subtypes {
+    margin-top: 6px;
+  }
   .ppe-stage .ppe-mode-foot {
-    padding-top: 18px;
+    padding-top: 12px;
   }
   .ppe-stage .ppe-mini {
-    height: 46px;
+    height: 40px;
   }
 }
 

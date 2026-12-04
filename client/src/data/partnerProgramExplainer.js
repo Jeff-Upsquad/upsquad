@@ -26,13 +26,30 @@ export const SLIDES = [
   {
     id: 'modes',
     kind: 'modes',
-    builds: 2,
+    builds: 3,
     step: '01',
     nav: 'Two ways',
     eyebrow: 'The two modes',
     title: 'Two ways to work.',
     lede:
       'Every Partner Program engagement is one of two things. Same platform, same monthly payouts — different commitment.',
+    subTypes: {
+      label: 'Subscription comes in two types',
+      items: [
+        {
+          id: 'hourly',
+          target: 'hourly',
+          title: 'Hourly subscription',
+          desc: 'A client books 1–8 hours of your working day, every day.',
+        },
+        {
+          id: 'output',
+          target: 'output',
+          title: 'Output-based subscription',
+          desc: 'A fixed set of deliverables at a fixed monthly price.',
+        },
+      ],
+    },
     cards: [
       {
         id: 'subscription',
