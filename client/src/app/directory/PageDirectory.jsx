@@ -28,6 +28,8 @@ const groups = [
     ['Sales partner program', '/partner-program/sales/', 'Partner opportunities in sales.'],
     ['Social media creators', '/partner-program/social-media-creators/', 'Creator and brand promotion opportunities.'],
     ['Agency partner program', '/partner-program/agency/', 'Collaboration opportunities for agencies.'],
+    ['Partner Program explainer', '/partner-program/explainer/', 'The walkthrough deck: the two modes, subscriptions, assignments and payments.'],
+    ['SquadHire demo', '/partner-program/squadhire-demo/', 'An interactive, dummy-data walkthrough of the talent sign-up and job offers.'],
   ] },
   { id: 'studio', title: 'Studio & creative teams', description: 'Creative teams and campaign presentation pages.', pages: [
     ['Studio', '/studio/', 'The UpSquad studio overview.'],
