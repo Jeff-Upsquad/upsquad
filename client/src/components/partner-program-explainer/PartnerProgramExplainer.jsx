@@ -16,8 +16,6 @@ const pad2 = (n) => String(n).padStart(2, '0')
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
 const WORKING_DAYS_A_MONTH = 22
 
-const NAV_SLIDES = SLIDES.filter((s) => s.nav)
-
 /* ── build steps ────────────────────────────────────────── */
 
 // Presentation mode reveals a slide in steps: elements tagged with <Build at={n}>
@@ -599,7 +597,6 @@ export default function PartnerProgramExplainer() {
   const [hours, setHours] = useState(2)
   const [output, setOutput] = useState(OUTPUT_EXAMPLES[0].id)
   const [scrolled, setScrolled] = useState(false)
-  const [visible, setVisible] = useState(SLIDES[0].id)
   const stageRef = useRef(null)
   const restoreScroll = useRef(null)
   const signupUrl = usePartnerSignupUrl('general')
@@ -737,19 +734,11 @@ export default function PartnerProgramExplainer() {
     return () => window.removeEventListener('keydown', onKey)
   }, [mode, total, setView, advance, retreat, buildsOf])
 
-  // Frosted bar + scroll spy in page view.
+  // Frosted bar once the page scrolls.
   useEffect(() => {
     if (mode !== 'page') return undefined
 
-    const onScroll = () => {
-      setScrolled(window.scrollY > 12)
-      let current = NAV_SLIDES[0].id
-      NAV_SLIDES.forEach((s) => {
-        const el = document.getElementById(s.id)
-        if (el && el.getBoundingClientRect().top <= 170) current = s.id
-      })
-      setVisible(current)
-    }
+    const onScroll = () => setScrolled(window.scrollY > 12)
 
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
@@ -842,24 +831,6 @@ export default function PartnerProgramExplainer() {
           <div className="ppe-brand">
             <HangingLogo />
           </div>
-
-          {!isPresent ? (
-            <nav className="ppe-links" aria-label="Sections">
-              {NAV_SLIDES.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  className={visible === item.id ? 'is-active' : undefined}
-                  onClick={(event) => {
-                    event.preventDefault()
-                    goTo(item.id)
-                  }}
-                >
-                  {item.nav}
-                </a>
-              ))}
-            </nav>
-          ) : null}
 
           <div className="ppe-bar-right">
             {!isPresent ? (
