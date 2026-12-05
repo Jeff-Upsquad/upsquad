@@ -5,8 +5,11 @@ import Link from 'next/link'
 import HangingLogo from '../HangingLogo'
 import WhatsAppIcon from '../WhatsAppIcon'
 import { HOURLY_PLANS, OUTPUT_EXAMPLES, SLIDES } from '../../data/partnerProgramExplainer'
+import { squads, PARTNER_SQUAD_MODE } from '../../data/squads'
 import { usePartnerSignupUrl } from '../../lib/usePartnerSignupUrl'
 import { partnerWaLink } from '../../lib/partnerWhatsapp'
+import VirtualHoursModal from './VirtualHoursModal'
+import HeroVideo from './HeroVideo'
 import './partner-explainer.css'
 
 const INR = new Intl.NumberFormat('en-IN')
@@ -15,6 +18,13 @@ const pad2 = (n) => String(n).padStart(2, '0')
 
 const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']
 const WORKING_DAYS_A_MONTH = 22
+
+// Squads with a dedicated talent page; every other open squad signs up through
+// the general Partner Program form.
+const SQUAD_PARTNER_PAGES = {
+  'content-creation': '/partner-program/designer-and-video-editor/',
+  'accounts-finance': '/partner-program/accountant/',
+}
 
 /* ── build steps ────────────────────────────────────────── */
 
@@ -80,6 +90,53 @@ function ExpandIcon() {
   return (
     <svg {...ico}>
       <path d="M4 9V4h5M20 15v5h-5M20 9V4h-5M4 15v5h5" />
+    </svg>
+  )
+}
+
+// Icon set for the "what you get / what UpSquad handles" lists.
+const HOW_ICON_PATHS = {
+  clients: (
+    <path d="M17 20h5v-2a3 3 0 0 0-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 0 1 5.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 0 1 9.288 0M15 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+  ),
+  hours: <path d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0z" />,
+  paid: (
+    <>
+      <rect x="2.5" y="6" width="19" height="12" rx="2" />
+      <circle cx="12" cy="12" r="2.5" />
+      <path d="M6 12h.01M18 12h.01" />
+    </>
+  ),
+  craft: (
+    <path d="M9.663 17h4.673M12 3v1m6.364 1.636-.707.707M21 12h-1M4 12H3m3.343-5.657-.707-.707m2.828 9.9a5 5 0 1 1 7.072 0l-.548.547A3.374 3.374 0 0 0 14 18.469V19a2 2 0 1 1-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+  ),
+  unlocked: (
+    <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 0 0 4.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 0 1-15.357-2m15.357 2H15" />
+  ),
+  sales: (
+    <path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13 5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-8 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z" />
+  ),
+  marketing: (
+    <path d="M11 5.882V19.24a1.76 1.76 0 0 1-3.417.592l-2.147-6.15M18 13a3 3 0 1 0 0-6M5.436 13.683A4.001 4.001 0 0 1 7 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 0 1-1.564-.317z" />
+  ),
+  support: (
+    <path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 0 1-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+  ),
+  payments: (
+    <>
+      <rect x="2.5" y="5" width="19" height="14" rx="2" />
+      <path d="M2.5 10h19" />
+    </>
+  ),
+  manager: (
+    <path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM12 14a7 7 0 0 0-7 7h14a7 7 0 0 0-7-7z" />
+  ),
+}
+
+function HowIcon({ name }) {
+  return (
+    <svg {...ico} width="16" height="16">
+      {HOW_ICON_PATHS[name] || HOW_ICON_PATHS.clients}
     </svg>
   )
 }
@@ -151,6 +208,7 @@ function Hero({ slide, ctx }) {
             </Build>
           ))}
         </div>
+        {slide.video ? <HeroVideo video={slide.video} /> : null}
       </div>
     </div>
   )
@@ -230,6 +288,128 @@ function Modes({ slide, ctx }) {
           </div>
         ))}
       </div>
+    </>
+  )
+}
+
+function How({ slide, ctx }) {
+  return (
+    <>
+      <SlideHeader slide={slide} />
+      <div className="ppe-how">
+        <Build at={1}>
+          <div className="ppe-how-col">
+            <p className="ppe-how-label">
+              <span className="ppe-how-dot" aria-hidden="true" />
+              {slide.youGet.label}
+            </p>
+            <ul className="ppe-how-list">
+              {slide.youGet.items.map((item) => (
+                <li key={item.title} className="ppe-how-item">
+                  <span className="ppe-how-icon ppe-how-icon--get" aria-hidden="true">
+                    <HowIcon name={item.icon} />
+                  </span>
+                  <div className="ppe-how-copy">
+                    <h3 className="ppe-how-title">{item.title}</h3>
+                    <p className="ppe-how-desc">{item.desc}</p>
+                  </div>
+                  {item.info ? (
+                    <button type="button" className="ppe-how-info" onClick={ctx.openHours}>
+                      How it works
+                      <ArrowUpRight />
+                    </button>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Build>
+
+        <Build at={2}>
+          <div className="ppe-how-col">
+            <p className="ppe-how-label">
+              <span className="ppe-how-dot ppe-how-dot--muted" aria-hidden="true" />
+              {slide.weHandle.label}
+            </p>
+            <ul className="ppe-how-list">
+              {slide.weHandle.items.map((item) => (
+                <li key={item.title} className="ppe-how-item">
+                  <span className="ppe-how-icon" aria-hidden="true">
+                    <HowIcon name={item.icon} />
+                  </span>
+                  <div className="ppe-how-copy">
+                    <h3 className="ppe-how-title">{item.title}</h3>
+                    <p className="ppe-how-desc">{item.desc}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Build>
+      </div>
+    </>
+  )
+}
+
+function Squads({ slide, ctx }) {
+  return (
+    <>
+      <SlideHeader slide={slide} />
+      <Build at={1}>
+        <div className="ppe-squads">
+          {squads.map((squad) => {
+            const open = PARTNER_SQUAD_MODE[squad.id] === 'open'
+            const href = open ? SQUAD_PARTNER_PAGES[squad.id] || ctx.signupUrl : null
+            const external = href ? /^https?:/i.test(href) : false
+
+            return (
+              <article key={squad.id} className="ppe-squad">
+                <div className="ppe-squad-top">
+                  <span className="ppe-squad-emoji" aria-hidden="true">
+                    {squad.emoji}
+                  </span>
+                  <span className={`ppe-squad-status${open ? ' is-open' : ''}`}>
+                    {open ? 'Open' : 'Waitlist'}
+                  </span>
+                </div>
+
+                <h3 className="ppe-squad-title">
+                  {squad.name}
+                  {squad.badge ? <span className="ppe-squad-badge">{squad.badge}</span> : null}
+                </h3>
+                <p className="ppe-squad-desc">{squad.description}</p>
+
+                <ul className="ppe-squad-roles" aria-label={`${squad.name} roles`}>
+                  {squad.products.map((product) => (
+                    <li key={product.name}>{product.name}</li>
+                  ))}
+                </ul>
+
+                <div className="ppe-squad-foot">
+                  {open ? (
+                    external ? (
+                      <a className="ppe-squad-link" href={href} target="_blank" rel="noopener noreferrer">
+                        Join as a partner
+                        <ArrowUpRight />
+                      </a>
+                    ) : (
+                      <Link className="ppe-squad-link" href={href}>
+                        Join as a partner
+                        <ArrowUpRight />
+                      </Link>
+                    )
+                  ) : (
+                    <span className="ppe-squad-wait">Waitlist — create a profile to be considered</span>
+                  )}
+                </div>
+              </article>
+            )
+          })}
+        </div>
+      </Build>
+      <Build at={2}>
+        <p className="ppe-note">{slide.note}</p>
+      </Build>
     </>
   )
 }
@@ -583,6 +763,10 @@ function SlideBody({ slide, ctx }) {
       return <Hero slide={slide} ctx={ctx} />
     case 'modes':
       return <Modes slide={slide} ctx={ctx} />
+    case 'how':
+      return <How slide={slide} ctx={ctx} />
+    case 'squads':
+      return <Squads slide={slide} ctx={ctx} />
     case 'hourly':
       return <Hourly slide={slide} ctx={ctx} />
     case 'output':
@@ -611,10 +795,13 @@ export default function PartnerProgramExplainer() {
   const [hours, setHours] = useState(2)
   const [output, setOutput] = useState(OUTPUT_EXAMPLES[0].id)
   const [scrolled, setScrolled] = useState(false)
+  const [hoursOpen, setHoursOpen] = useState(false)
   const stageRef = useRef(null)
   const restoreScroll = useRef(null)
   const signupUrl = usePartnerSignupUrl('general')
   const wa = partnerWaLink('general')
+  const openHours = useCallback(() => setHoursOpen(true), [])
+  const closeHours = useCallback(() => setHoursOpen(false), [])
 
   const total = SLIDES.length
   const slide = SLIDES[Math.min(active, total - 1)]
@@ -825,7 +1012,7 @@ export default function PartnerProgramExplainer() {
     advance()
   }
 
-  const ctx = { goTo, hours, setHours, output, setOutput, signupUrl, wa }
+  const ctx = { goTo, hours, setHours, output, setOutput, signupUrl, wa, openHours }
   const isPresent = mode === 'present'
   const progress = lastStep === 0 ? 100 : Math.round(((step + 1) / (lastStep + 1)) * 100)
   const hint = atEnd
@@ -963,6 +1150,8 @@ export default function PartnerProgramExplainer() {
           </footer>
         </>
       )}
+
+      <VirtualHoursModal open={hoursOpen} onClose={closeHours} />
     </div>
   )
 }

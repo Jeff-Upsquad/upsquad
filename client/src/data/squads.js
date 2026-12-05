@@ -133,4 +133,17 @@ export function getSquadById(id) {
   return squads.find((s) => s.id === id)
 }
 
+// Partner-program availability per squad:
+// 'open' → every role shows "Open →" linking to signup (or the squad partner page)
+// 'waitlist' → every role shows "waitlist" text.
+// Shared by the partner services directory and the Partner Program explainer.
+export const PARTNER_SQUAD_MODE = {
+  'content-creation': 'open',
+  marketing: 'open',
+  'accounts-finance': 'open',
+  tech: 'waitlist',
+  legal: 'waitlist',
+  'hiring-hr': 'waitlist',
+}
+
 export const totalProductCount = squads.reduce((sum, s) => sum + s.products.length, 0)

@@ -34,6 +34,7 @@ Always keep this mapping in sync across `client/src/pages/`, `server/index.js` (
 | `business-collaboration-program` | Customers (Free collaboration offer) | `BusinessCollaboration.jsx` | `/customers/business-collaboration-program/` |
 | `customer-general` / `customers` | Customers (All Services) | `CustomerLandingPage.jsx` | `/customers/` |
 | `partner-program` | Talent (Creatives) | `PartnerProgram.jsx` | `/partner-program/designer-and-video-editor/` |
+| `partner-program` (shared) | Talent (Program explainer) | `PartnerProgramExplainer.jsx` | `/partner-program/explainer/` |
 | `partnerprogram-accountant` / `partner-program-accountant` | Talent (Accountants) | `AccountantPartnerProgram.jsx` | `/partner-program/accountant/` |
 | `partner-program-sales` / `sales` | Talent (Sales) | `SalesPartnerProgram.jsx` | `/partner-program/sales/` |
 | `partner-program-social-media-creators` / `social-media-creators` | Talent (Social Media Creators) | `SocialMediaCreatorProgram.jsx` | `/partner-program/social-media-creators/` |
@@ -102,6 +103,13 @@ Always keep this mapping in sync across `client/src/pages/`, `server/index.js` (
 - Hero title, description, and per-language videos are admin-managed under this slug. The hero's receipt graphic is fixed; a video section below the hero uses `HeroMedia` and `useLanguageGate`. Until a video is configured, it shows a coming-soon placeholder. Only languages with a video URL appear in the picker. Copy for the rest of the page lives in `client/src/data/collaboration.js`.
 - All CTAs point to WhatsApp `919995266385`. The closing form composes a prefilled WhatsApp message client-side — nothing is submitted to the server.
 - Because the offer is time-bound, update or retire the page (and this row) when the program closes.
+
+## Partner Program Explainer Page
+
+- Canonical page: `/partner-program/explainer/`; the deck is a static slide component (`client/src/components/partner-program-explainer/`), not a `client/src/pages/` landing page.
+- The hero's introduction video reads the shared `partner-program` landing page through `fetchLandingPage('partner-program')`, so it is managed in the existing admin under that slug (per-language Video URL or upload) and stays in sync with `/partner-program/designer-and-video-editor/`.
+- `HeroVideo.jsx` renders below the hero copy and entry buttons. Play opens the explainer-styled language picker whenever more than one language has a video; only languages with a URL are listed. The picker is portaled into `.ppe-root` (so the Geist font and `ppe-` styles apply above the fixed bar), traps focus, locks body scroll, and closes on Escape or backdrop click. Selecting a language remembers it in localStorage and swaps the player to that cut.
+- The video section is hidden in Present mode (`.ppe-stage .ppe-video`) so the opening slide stays a one-screen beat. Until a video is available, the hero shows a coming-soon placeholder.
 
 ## Social Media Creator Page
 

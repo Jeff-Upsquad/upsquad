@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import ScrollReveal from '../ScrollReveal'
 import PartnerSignupLink from '../PartnerSignupLink'
-import { squads } from '../../data/squads'
+import { squads, PARTNER_SQUAD_MODE } from '../../data/squads'
 import { SQUADHIRE_SIGNUP } from '../../lib/signup'
 
 const PARTNER_ROUTES = {
@@ -11,17 +11,8 @@ const PARTNER_ROUTES = {
   '/customers/accountant-subscription': '/partner-program/accountant/',
 }
 
-// Partner-program (/partner-program/general/) availability per squad:
-// 'open' → every role shows "Open →" linking to signup (or squad partner page)
-// 'waitlist' → every role shows "waitlist" text.
-export const PARTNER_SQUAD_MODE = {
-  'content-creation': 'open',
-  'marketing': 'open',
-  'accounts-finance': 'open',
-  'tech': 'waitlist',
-  'legal': 'waitlist',
-  'hiring-hr': 'waitlist',
-}
+// Re-exported for pages that already import the availability map from here.
+export { PARTNER_SQUAD_MODE }
 
 export default function ServicesDirectory({ partner = false, signupUrl = SQUADHIRE_SIGNUP.talent }) {
   return (
