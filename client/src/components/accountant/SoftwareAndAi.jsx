@@ -5,7 +5,7 @@ import { softwarePlatforms } from '../../data/accountant'
 // Explainer script §8 + §9 — free software, your own software, and the AI Accountant.
 export default function SoftwareAndAi() {
   return (
-    <section className="py-16 lg:py-20 px-5 sm:px-8 bg-white">
+    <section id="your-software" className="py-16 lg:py-20 px-5 sm:px-8 bg-white scroll-mt-24">
       <div className="max-w-[1160px] mx-auto">
         {/* §8 — software compatibility */}
         <ScrollReveal>

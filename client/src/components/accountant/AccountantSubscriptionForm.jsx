@@ -1,12 +1,9 @@
 "use client"
 
 import { useEffect, useRef, useState } from 'react'
+import { accountantPlans as plans } from '../../data/accountantPlans'
 
 const API_URL = process.env.NEXT_PUBLIC_SQUADHUB_API_URL || ''
-const plans = [
-  { id: 'starter', name: 'Starter', amount: 5000, description: '2 hours per day' },
-  { id: 'basic', name: 'Basic', amount: 10000, description: 'Fixed monthly plan · No hour limit' },
-]
 const money = (amount) => `₹${amount.toLocaleString('en-IN')}`
 const fields = [
   { name: 'name', label: 'Contact person name', autoComplete: 'name', placeholder: 'Your full name' },

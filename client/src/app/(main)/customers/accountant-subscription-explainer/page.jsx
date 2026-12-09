@@ -1,4 +1,5 @@
 import AccountantSubscriptionExplainer from '../../../../pages/AccountantSubscriptionExplainer'
+import '../../../../components/accountant/ledger-hero.css'
 
 export const metadata = {
   title: 'UpSquad Select — Accountant Subscription',

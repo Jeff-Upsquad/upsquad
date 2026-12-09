@@ -1,7 +1,8 @@
 "use client"
 import { useEffect, useState } from 'react'
 import AccountantSubscriptionForm from '../components/accountant/AccountantSubscriptionForm'
-import ExplainerHero from '../components/accountant/ExplainerHero'
+import AccountantPlusSuite from '../components/accountant/AccountantPlusSuite'
+import LedgerHero from '../components/accountant/LedgerHero'
 import IncludedAndAddons from '../components/accountant/IncludedAndAddons'
 import PricingGuarantee from '../components/accountant/PricingGuarantee'
 import WorkVisibility from '../components/accountant/WorkVisibility'
@@ -53,7 +54,7 @@ export default function AccountantSubscriptionExplainer() {
 
   return (
     <>
-      <ExplainerHero
+      <LedgerHero
         subscriptionHref="#buy-subscription"
         slug={LANDING_SLUG}
         heroTitle={content.heroTitle}
@@ -61,6 +62,11 @@ export default function AccountantSubscriptionExplainer() {
         languages={content.languages}
         defaultLanguageCode={content.defaultLanguageCode}
       />
+
+      {/* Right below the hero: what the subscription actually is — a human
+          accountant plus the accounting suite (SquadBooks + add-ons), or an
+          accountant who works in the software the business already runs. */}
+      <AccountantPlusSuite />
 
       {/* Explainer script §2–§10, in order. No plans grid on this page —
           "See plans" links to the main accountant page's plans section. */}

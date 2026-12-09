@@ -7,6 +7,13 @@ const wa = (name = 'SquadBooks') =>
     `Hi UpSquad, I want to know more about ${name} and connected apps.`,
   )}`
 
+// The "already using your own software" CTA asks a different question, so it
+// gets its own prefilled message instead of the generic app enquiry.
+const waOwnSoftware = () =>
+  `https://wa.me/919995266385?text=${encodeURIComponent(
+    'Hi UpSquad, I already use accounting software. I want an accountant who works in it.',
+  )}`
+
 const ICONS = {
   receipt: (
     <>
@@ -259,6 +266,24 @@ const GROUP_ICONS = {
   people: 'clock',
   ai: 'spark',
 }
+
+// What every accounting subscription includes, next to the software itself.
+// The app names mirror APPS below — update both together.
+const HUMAN_POINTS = [
+  'A dedicated accountant assigned to your business.',
+  'Two secondary accountants cover leave, backups and extra work.',
+  'A Squad Manager keeps the work moving and answers you.',
+  'GST, payroll and month-end close handled in the same place as the books.',
+]
+
+const SUITE_ADDONS = [
+  'Squad Cashbook',
+  'SquadBooks Inventory',
+  'Squad Payroll',
+  'Squad Attendance',
+  'Squad CRM',
+  'Squad Bots',
+]
 
 const GROUPS = [
   {
@@ -1291,6 +1316,7 @@ export default function AccountingSuiteLanding() {
         <div className="sb-wrap sb-nav-inner">
           <BrandMark />
           <nav className="sb-nav-links" aria-label="SquadBooks navigation">
+            <a href="#accountant">The accountant</a>
             <a href="#platform">The product</a>
             <a href="#apps">Connected apps</a>
             <a href="#contact">Contact</a>
@@ -1345,6 +1371,105 @@ export default function AccountingSuiteLanding() {
             </header>
           </div>
         </div>
+
+        {/* ----------------------------------------------- what's included */}
+        <section className="sb-sec sb-human" id="accountant" aria-labelledby="sb-human-title">
+          <div className="sb-wrap">
+            <div className="sb-head">
+              <div className="sb-dz">
+                <TypeLabel text="Included with every subscription" />
+                <h2 className="sb-h2" id="sb-human-title">
+                  The books need software. They also need a person.
+                </h2>
+              </div>
+              <p className="sb-b1 sb-dz" style={{ transitionDelay: '.1s' }}>
+                The UpSquad accounting subscription pairs SquadBooks with a dedicated human
+                accountant, so the entries get made, the GST gets filed and the month actually
+                closes. The add-on apps come with it too.
+              </p>
+            </div>
+
+            <div className="sb-human-grid">
+              <article className="sb-hperson sb-dz">
+                <span className="sb-human-pill">
+                  <span className="sb-human-dot" aria-hidden="true" />
+                  Human accountant · included
+                </span>
+                <h3>Your accountant is a person, not a ticket queue.</h3>
+                <ul className="sb-human-list">
+                  {HUMAN_POINTS.map((point) => (
+                    <li key={point}>
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M5 13l4 4L19 7" />
+                      </svg>
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <p className="sb-human-foot">
+                  Pause or cancel anytime. The books, the files and the history stay yours.
+                </p>
+              </article>
+
+              <article className="sb-hsuite sb-dz" style={{ transitionDelay: '.08s' }}>
+                <span className="sb-human-pill is-dark">
+                  <span className="sb-human-dot" aria-hidden="true" />
+                  Accounting suite · included
+                </span>
+                <h3>SquadBooks at the core, with the apps around it.</h3>
+                <div className="sb-hsuite-core">
+                  <span className="sb-hsuite-mark" aria-hidden="true">
+                    S
+                  </span>
+                  <div className="sb-hsuite-copy">
+                    <b>SquadBooks</b>
+                    <span>Books, invoices, ledgers and reports — the main app</span>
+                  </div>
+                  <em>Core</em>
+                </div>
+                <ul className="sb-hsuite-apps">
+                  {SUITE_ADDONS.map((app) => (
+                    <li key={app}>+ {app}</li>
+                  ))}
+                </ul>
+                <p className="sb-human-foot">
+                  Switch on only the add-ons your business needs. Everything posts into the same
+                  ledger.
+                </p>
+              </article>
+            </div>
+
+            <div className="sb-byo sb-dz" style={{ transitionDelay: '.12s' }}>
+              <div>
+                <h3>Already on your own accounting software?</h3>
+                <p>
+                  Keep it. We&rsquo;ll assign an accountant who already works in{' '}
+                  <b>TallyPrime, Zoho Books, QuickBooks, Vyapar, BUSY, Marg ERP</b> or your own
+                  custom build — no migration to anything new.
+                </p>
+              </div>
+              <a
+                className="sb-btn dark"
+                href={waOwnSoftware()}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Ask about your software
+                <Ico name="right" size={16} />
+              </a>
+            </div>
+          </div>
+        </section>
 
         <CoreScene />
 
