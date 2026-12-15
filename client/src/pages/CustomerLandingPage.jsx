@@ -367,7 +367,7 @@ export default function CustomerLandingPage() {
                 currentSquad.id === 'content-creation'
                   ? '/customers/designers-and-video-editors/'
                   : currentSquad.id === 'accounts-finance'
-                  ? '/customers/accountant-subscription/'
+                  ? '/customers/accountant-subscription-overview/'
                   : null
 
               return (

@@ -110,6 +110,13 @@ app.get(['/partner-program/agencies', '/partner-program/agencies/'], (_req, res)
   res.redirect(301, '/partner-program/agency/')
 })
 
+// The original ad destination now opens the explainer.
+app.get('/customers/accountant-subscription', (req, res) => {
+  const queryStart = req.originalUrl.indexOf('?')
+  const query = queryStart === -1 ? '' : req.originalUrl.slice(queryStart)
+  res.redirect(301, `/customers/accountant-subscription-explainer/${query}`)
+})
+
 // Landing-page redirects: map admin slugs to their canonical public URLs.
 const LP_REDIRECTS = {
   'squadbooks': '/squadbooks/',
@@ -118,7 +125,7 @@ const LP_REDIRECTS = {
   'partner-program-social-media-creators': '/partner-program/social-media-creators/',
   'social-media-creators': '/partner-program/social-media-creators/',
   'get-started': '/customers/designers-and-video-editors/',
-  'accountant-subscription': '/customers/accountant-subscription/',
+  'accountant-subscription': '/customers/accountant-subscription-overview/',
   'accountant-subscription-explainer': '/customers/accountant-subscription-explainer/',
   'business-collaboration-program': '/customers/business-collaboration-program/',
   'business-collaboration': '/customers/business-collaboration-program/',

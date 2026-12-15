@@ -8,7 +8,7 @@ import { SQUADHIRE_SIGNUP } from '../../lib/signup'
 
 const PARTNER_ROUTES = {
   '/customers/designers-and-video-editors': '/partner-program/designer-and-video-editor/',
-  '/customers/accountant-subscription': '/partner-program/accountant/',
+  '/customers/accountant-subscription-overview': '/partner-program/accountant/',
 }
 
 // Re-exported for pages that already import the availability map from here.

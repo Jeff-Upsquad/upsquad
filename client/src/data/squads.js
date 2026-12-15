@@ -88,7 +88,7 @@ export const squads = [
       note: 'Your complete finance back-office — sorted.',
     },
     products: [
-      { name: 'Accountants', emoji: '🧾', desc: 'Manages day-to-day bookkeeping, transactions, and financial records with accuracy.', status: 'live', href: '/customers/accountant-subscription' },
+      { name: 'Accountants', emoji: '🧾', desc: 'Manages day-to-day bookkeeping, transactions, and financial records with accuracy.', status: 'live', href: '/customers/accountant-subscription-overview' },
       { name: 'CFOs / CAs', emoji: '📈', desc: 'Provides strategic financial guidance, planning, and high-level business insights.', status: 'coming-soon' },
       { name: 'GST Experts', emoji: '🧮', desc: 'Handles GST filings, compliance, and advisory to ensure smooth tax operations.', status: 'coming-soon' },
       { name: 'TDS Experts', emoji: '📑', desc: 'Manages TDS calculations, deductions, and timely filings without errors.', status: 'coming-soon' },

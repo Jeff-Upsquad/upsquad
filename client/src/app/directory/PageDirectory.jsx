@@ -16,7 +16,7 @@ const groups = [
     ['Designers & video editors', '/customers/designers-and-video-editors/', 'Creative services and availability plans.'],
     ['Creative services explainer', '/customers/creative-services-explainer/', 'Subscribe, assign or hire for creative work.'],
     ['Designer & editor fixed plans', '/customers/designer-editor-subscription-explainer/', 'The fixed-plan creative subscription explainer.'],
-    ['Accountant subscription', '/customers/accountant-subscription/', 'Accounting support for your business.'],
+    ['Accountant subscription', '/customers/accountant-subscription-overview/', 'Accounting support for your business.'],
     ['Accountant subscription explainer', '/customers/accountant-subscription-explainer/', 'How accounting subscriptions work and plan selection.'],
     ['Business collaboration program', '/customers/business-collaboration-program/', 'The business collaboration offer.'],
     ['Pricing', '/pricing/', 'Service options and subscription pricing.'],

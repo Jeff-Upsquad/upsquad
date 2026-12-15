@@ -27,7 +27,7 @@ Always keep this mapping in sync across `client/src/pages/`, `server/index.js` (
 | Admin Slug | Audience | Page Component | Public URL |
 |---|---|---|---|
 | `get-started` | Customers | `LandingPage.jsx` | `/customers/designers-and-video-editors/` |
-| `accountant-subscription` | Customers | `AccountantSubscription.jsx` | `/customers/accountant-subscription/` |
+| `accountant-subscription` | Customers | `AccountantSubscription.jsx` | `/customers/accountant-subscription-overview/` |
 | `accountant-subscription-explainer` | Customers (Accountant explainer) | `AccountantSubscriptionExplainer.jsx` | `/customers/accountant-subscription-explainer/` |
 | `designer-editor-subscription-explainer` | Customers (Creative explainer) | `DesignerEditorSubscriptionExplainer.jsx` | `/customers/designer-editor-subscription-explainer/` |
 | `creative-services-explainer` | Customers (Subscribe, Assign, Hire) | `CreativeServicesExplainer.jsx` | `/customers/creative-services-explainer/` |
@@ -67,7 +67,7 @@ Always keep this mapping in sync across `client/src/pages/`, `server/index.js` (
 
 ## Accountant Subscription Explainer Page
 
-- Canonical page: `/customers/accountant-subscription-explainer/`; API/admin slug: `accountant-subscription-explainer`. Presents the accountant-subscription explainer script section by section; the main `/customers/accountant-subscription/` page is separate and unaffected.
+- Canonical page: `/customers/accountant-subscription-explainer/`; API/admin slug: `accountant-subscription-explainer`. Presents the accountant-subscription explainer script section by section; the main `/customers/accountant-subscription-overview/` page has moved to the overview URL. The former public path redirects permanently to this explainer.
 - Hero copy and per-language videos are edited under this slug in the admin. Until videos are uploaded under this slug, the page reuses the `accountant-subscription` slug's per-language videos client-side, so the hero player works on day one.
 
 ### Accountant explainer payment flow
