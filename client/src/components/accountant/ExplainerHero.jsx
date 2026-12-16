@@ -20,7 +20,7 @@ export const explainerWaLink = () =>
 // to the explainer-script copy.
 const FALLBACK_TITLE = 'Your business accounting, on a fixed monthly payment.'
 const FALLBACK_DESCRIPTION =
-  'A dedicated UpSquad accountant manages your day-to-day books, monthly reports, GST, and payroll — backed by two secondary accountants and a Squad Manager. Plans start from ₹5,000/month.'
+  'A dedicated UpSquad accountant manages your day-to-day books, monthly reports, staff attendance, and payroll — backed by two secondary accountants and a Squad Manager. Plans start from ₹5,000/month.'
 
 export default function ExplainerHero({
   slug = 'accountant-subscription-explainer',

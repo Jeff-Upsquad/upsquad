@@ -14,14 +14,14 @@ import { explainerWaLink } from './ExplainerHero'
 
 const FALLBACK_TITLE = 'Your business accounting, on a fixed monthly payment.'
 const FALLBACK_DESCRIPTION =
-  'A dedicated UpSquad accountant manages your day-to-day books, monthly reports, GST, and payroll — backed by two secondary accountants and a Squad Manager. Plans start from ₹5,000/month.'
+  'A dedicated UpSquad accountant manages your day-to-day books, monthly reports, staff attendance, and payroll — backed by two secondary accountants and a Squad Manager. Plans start from ₹5,000/month.'
 
 const ENROLLMENT_NOTE =
   'UpSquad Select subscriptions open for enrollment periodically, for a limited time. Chat with us to check availability or hear about the next opening.'
 
 const STATEMENT_ROWS = [
   { label: 'Books closed', meta: 'Entries · reconciliations' },
-  { label: 'GST filed', meta: 'GSTR-1 · GSTR-3B' },
+  { label: 'Attendance tracked', meta: 'Staff attendance · leave' },
   { label: 'Payroll run', meta: 'Salaries · payslips' },
   { label: 'Reports sent', meta: 'Monthly summary' },
 ]

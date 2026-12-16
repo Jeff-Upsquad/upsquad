@@ -56,19 +56,23 @@ export default function IncludedAndAddons() {
               <p className="text-sm text-text-secondary mb-5">
                 Attach them if your business needs them.
               </p>
-              <div className="flex flex-wrap gap-2">
+              <ul className="divide-y divide-[rgba(0,0,0,0.06)]">
                 {subscriptionAddons.map((addon) => (
-                  <span
-                    key={addon.title}
-                    title={addon.desc}
-                    className="text-xs font-semibold text-text-primary bg-brand-purple/10 border border-brand-purple/20 rounded-full px-3 py-1.5"
-                  >
-                    + {addon.title}
-                  </span>
+                  <li key={addon.title} className="flex items-start justify-between gap-4 py-2.5">
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-text-primary">+ {addon.title}</p>
+                      <p className="text-xs text-text-secondary mt-0.5 leading-relaxed">{addon.desc}</p>
+                    </div>
+                    <p className="shrink-0 text-right text-sm font-bold text-text-primary whitespace-nowrap">
+                      <span className="block text-[10px] font-medium uppercase tracking-wide text-text-muted">from</span>
+                      {addon.price}
+                      <span className="text-xs font-medium text-text-secondary">{addon.unit}</span>
+                    </p>
+                  </li>
                 ))}
-              </div>
+              </ul>
               <p className="text-xs text-text-muted mt-5 leading-relaxed">
-                One subscription covers your business&rsquo;s full accounting requirements.
+                Base prices shown; final pricing depends on your business&rsquo;s volume. Prices exclude GST.
               </p>
             </div>
           </ScrollReveal>

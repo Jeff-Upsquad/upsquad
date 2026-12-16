@@ -41,17 +41,22 @@ export const accountantBenefits = [
 export const subscriptionIncluded = [
   { title: 'Day-to-day accounting', desc: 'Your books are kept current — entries, ledgers, and reconciliations handled as work happens.' },
   { title: 'Monthly accounting reports', desc: 'A clear summary of where your business stands, delivered every month.' },
-  { title: 'GST filing', desc: 'GST returns prepared and filed before every deadline.' },
   { title: 'Staff attendance management', desc: 'Your team\u2019s attendance tracked through the included Attendance & Payroll software.' },
   { title: 'Payroll calculation', desc: 'Salaries calculated accurately every month, ready to pay.' },
 ]
 
 // Optional add-ons a business can attach to its subscription (script §2).
+// `price` is the starting (base) price; `unit` is the billing period.
 export const subscriptionAddons = [
-  { title: 'ESI & PF filing', desc: 'Statutory ESI and EPF filings for eligible teams.' },
-  { title: 'TDS filing', desc: 'Quarterly TDS returns prepared and filed on time.' },
-  { title: 'Annual filing', desc: 'Year-end statutory filings and submissions.' },
-  { title: 'Income tax filing', desc: 'ITR preparation and filing for the business.' },
+  { title: 'GST filing', desc: 'GST returns prepared and filed before every deadline.', price: '₹1,000', unit: '/month' },
+  { title: 'ESI & PF filing', desc: 'Statutory ESI and EPF filings for eligible teams.', price: '₹1,000', unit: '/month' },
+  { title: 'TDS filing', desc: 'Quarterly TDS returns prepared and filed on time.', price: '₹1,499', unit: '/quarter' },
+  { title: 'Income tax filing', desc: 'ITR preparation and filing for the business.', price: '₹4,999', unit: '/year' },
+  { title: 'Annual filing', desc: 'Year-end statutory filings and submissions.', price: '₹7,999', unit: '/year' },
+  { title: 'CA services', desc: 'Chartered Accountant review, audit support, and sign-offs.', price: '₹2,999', unit: '/month' },
+  { title: 'CS services', desc: 'Company Secretary support — ROC compliance, board minutes, and registers.', price: '₹2,499', unit: '/month' },
+  { title: 'Documentation support', desc: 'Agreements, registrations, and business paperwork prepared and organised.', price: '₹999', unit: '/month' },
+  { title: 'CFO services', desc: 'Virtual CFO for budgeting, cash-flow planning, and financial strategy.', price: '₹10,000', unit: '/month' },
 ]
 
 // Accounting platforms our accountants can work with (script §8). The only
