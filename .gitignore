@@ -14,3 +14,18 @@ dist/
 client/.next
 server/data/
 server/uploads/
+
+# Local-only tool data and secrets (from the former wrapper folder)
+credentials.json
+token.json
+.tmp/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.claude/settings.local.json
+.claude/worktrees/
+.claude/*.tar.gz
+.conductor/
+.zcode/
