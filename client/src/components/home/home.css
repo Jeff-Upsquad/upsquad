@@ -33,6 +33,16 @@ html{scroll-behavior:smooth}
 @media (max-width:640px){[data-m-labels]{flex:1 1 100%!important}}
 @media (max-width:420px){[data-m-agent]{left:44%!important}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.001s!important;animation-iteration-count:1!important}}
+.hm-nav{transition:box-shadow .45s cubic-bezier(.22,1,.36,1)}
+.hm-nav-row{height:76px;transition:height .45s cubic-bezier(.22,1,.36,1)}
+.hm-nav-logo{transform-origin:50% 0;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.hm-nav-cta{transition:padding .45s cubic-bezier(.22,1,.36,1),font-size .45s cubic-bezier(.22,1,.36,1)}
+.hm-nav.is-condensed{box-shadow:0 14px 34px -24px rgba(10,10,20,.45)}
+.hm-nav-links{gap:8px 28px;line-height:1.15}
+.hm-nav.is-condensed .hm-nav-cta{padding:5px 16px!important;font-size:13px!important}
+.hm-nav.is-condensed .hm-nav-row{height:48px}
+.hm-nav.is-condensed .hm-nav-logo{transform:scale(.72)}
+@media (prefers-reduced-motion: reduce){.hm-nav,.hm-nav-row,.hm-nav-logo,.hm-nav-cta{transition:none}}
 .hm-root{font-feature-settings:normal}
 .hm-root :where(h1,h2,h3,h4,h5,h6){font-family:inherit;font-weight:bold;color:inherit;letter-spacing:inherit;line-height:inherit}
 .hm-root :where(svg){display:inline;vertical-align:baseline}

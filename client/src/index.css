@@ -23,6 +23,9 @@
   --c-surface-primary: 255 255 255;/* #FFFFFF */
   --c-surface-secondary: 245 245 242; /* #F5F5F2 */
   --c-page-bg: #FAFAFA;
+  /* Fixed site-header height. Flips to the condensed value once the page is
+     scrolled; WorkModeNav's sticky offset reads the same token. */
+  --site-nav-h: 76px;
 }
 
 .dark {
@@ -34,6 +37,11 @@
   --c-surface-primary: 20 20 20;   /* #141414 */
   --c-surface-secondary: 26 26 26; /* #1A1A1A */
   --c-page-bg: #0B0B0B;
+}
+
+/* Scrolled state for the fixed site header (set by Navbar). */
+html.nav-condensed {
+  --site-nav-h: 48px;
 }
 
 html {
@@ -303,11 +311,30 @@ h6 { font-weight: 600; letter-spacing: -0.005em; line-height: 1.4; }
 .logo-tap { transform-origin: 50% -8px; }
 .logo-tap.is-tapped { animation: tapSwing 1.5s cubic-bezier(0.36, 0, 0.45, 1); }
 
+/* ===== Condensing site header =====
+   Height, hanging logo and the sticky sub-nav all read --site-nav-h so they
+   stay flush while the header shrinks. The logo scales from its hanging
+   point, so the strings keep meeting the top edge of the signboard. */
+.site-nav-row {
+  height: var(--site-nav-h);
+  transition: height 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.site-nav-logo {
+  transform-origin: 50% 0;
+  transition: transform 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+html.nav-condensed .site-nav-logo { transform: scale(0.72); }
+.work-mode-nav {
+  top: var(--site-nav-h);
+  transition: top 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .logo-drop { animation: none; opacity: 1; }
   .logo-sway { animation: none; }
   .logo-tap.is-tapped { animation: none; }
+  .site-nav-row, .site-nav-logo, .work-mode-nav { transition: none; }
 }
 
 /* ============================================================

@@ -116,7 +116,7 @@ const SQUADS = [
 
 
 export default class HomeLanding extends React.Component {
-  state = { modelMode: 'mix', oneModel: 'Anthropic', botModels: {}, boardCards: [{ id: 't1', title: 'Monthly P&L', app: 'Squad Books', who: 'a', av: 'LG' }, { id: 't2', title: 'Diwali campaign visuals', app: 'Creative Studio', who: 'h', av: 'MY' }, { id: 't3', title: 'Reply to new leads', app: 'Squad CRM', who: 'a', av: 'CL' }, { id: 't4', title: 'Week 42 content calendar', app: 'SMM Studio', who: 'h', av: 'AR' }, { id: 't5', title: 'Founder interview reel', app: 'Video Studio', who: 'a', av: 'RL' }, { id: 't6', title: 'October payrun', app: 'Squad Payroll', who: 'h', av: 'NH' }].map((c, i) => ({ ...c, col: i % 4 })), boardTick: 0, drawerSq: null, openSq: 'Content Creation', deskI: 0, roleI: 0, stage: 0, stageKey: 0, appI: 0, appKey: 0, touched: false, mode: 'both', feedN: 0, orbitScale: 1 };
+  state = { modelMode: 'mix', oneModel: 'Anthropic', botModels: {}, boardCards: [{ id: 't1', title: 'Monthly P&L', app: 'Squad Books', who: 'a', av: 'LG' }, { id: 't2', title: 'Diwali campaign visuals', app: 'Creative Studio', who: 'h', av: 'MY' }, { id: 't3', title: 'Reply to new leads', app: 'Squad CRM', who: 'a', av: 'CL' }, { id: 't4', title: 'Week 42 content calendar', app: 'SMM Studio', who: 'h', av: 'AR' }, { id: 't5', title: 'Founder interview reel', app: 'Video Studio', who: 'a', av: 'RL' }, { id: 't6', title: 'October payrun', app: 'Squad Payroll', who: 'h', av: 'NH' }].map((c, i) => ({ ...c, col: i % 4 })), boardTick: 0, drawerSq: null, openSq: 'Content Creation', deskI: 0, roleI: 0, stage: 0, stageKey: 0, appI: 0, appKey: 0, touched: false, mode: 'both', feedN: 0, orbitScale: 1, navCondensed: false };
   orbitRef = React.createRef();
 
   componentDidMount() {
@@ -130,8 +130,16 @@ export default class HomeLanding extends React.Component {
     fit();
     this.ro = new ResizeObserver(fit);
     if (this.orbitRef.current) this.ro.observe(this.orbitRef.current);
+    // Condense the fixed header once the page scrolls away from the top.
+    this.navFrame = 0;
+    this.onNavScroll = () => {
+      if (this.navFrame) return;
+      this.navFrame = requestAnimationFrame(() => { this.navFrame = 0; const next = window.scrollY > 24; if (next !== this.state.navCondensed) this.setState({ navCondensed: next }); });
+    };
+    window.addEventListener('scroll', this.onNavScroll, { passive: true });
+    this.onNavScroll();
   }
-  componentWillUnmount() { clearInterval(this.tb); clearInterval(this.t1); clearInterval(this.t2); clearTimeout(this.t3); clearInterval(this.t4); this.ro && this.ro.disconnect(); }
+  componentWillUnmount() { clearInterval(this.tb); clearInterval(this.t1); clearInterval(this.t2); clearTimeout(this.t3); clearInterval(this.t4); this.ro && this.ro.disconnect(); if (this.navFrame) cancelAnimationFrame(this.navFrame); window.removeEventListener('scroll', this.onNavScroll); }
   stageSecs() { return 3.8; }
   startStage() {
     clearInterval(this.t2);
@@ -160,6 +168,7 @@ export default class HomeLanding extends React.Component {
     const showMarquee = this.props.showMarquee ?? true;
     return {
       heroLine: this.props.heroLine ?? 'Humans and AI, working together.',
+      navClass: 'hm-nav' + (this.state.navCondensed ? ' is-condensed' : ''),
       signupHref: SQUADHIRE_SIGNUP.business,
       showMarquee,
       role: CYCLE[this.state.roleI], roleKey: 'r' + this.state.roleI,

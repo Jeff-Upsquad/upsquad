@@ -10,9 +10,30 @@ export default function Navbar() {
   const pathname = usePathname()
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 8)
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+    // Condense the fixed header once the page is scrolled. The class on <html>
+    // drives --site-nav-h, which also keeps WorkModeNav's sticky offset flush.
+    let frame = 0
+    let condensed = false
+    const apply = (next) => {
+      if (next === condensed) return
+      condensed = next
+      setScrolled(next)
+      document.documentElement.classList.toggle('nav-condensed', next)
+    }
+    const handleScroll = () => {
+      if (frame) return
+      frame = window.requestAnimationFrame(() => {
+        frame = 0
+        apply(window.scrollY > 24)
+      })
+    }
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', handleScroll)
+      document.documentElement.classList.remove('nav-condensed')
+    }
   }, [])
 
   useEffect(() => {
@@ -41,14 +62,14 @@ export default function Navbar() {
     >
       <div className="px-5 sm:px-8">
        <div className="max-w-[1160px] mx-auto">
-        <div className="flex items-center justify-between h-[76px]">
+        <div className="site-nav-row flex items-center justify-between">
           {/* Logo: hanging signboard, suspended from the top of the page */}
           <Link
             href="/"
             aria-label="UpSquad home"
             onPointerDown={triggerLogoTap}
             onClick={(e) => { if (isHome) e.preventDefault() }}
-            className="relative inline-block self-start"
+            className="site-nav-logo relative inline-block self-start"
           >
             <span className="logo-drop block">
               <span

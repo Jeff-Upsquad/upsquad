@@ -79,7 +79,7 @@ export default function WorkModeNav({ onSelect, blurbs }) {
   }
 
   return (
-    <div className="sticky top-[76px] z-40 border-y border-black/[0.08] bg-surface-primary/95 backdrop-blur-md">
+    <div className="work-mode-nav sticky z-40 border-y border-black/[0.08] bg-surface-primary/95 backdrop-blur-md">
       <div className="max-w-[1160px] mx-auto px-5 sm:px-8">
         <div className="flex items-end justify-between gap-4 pt-3 pb-0">
           <div className="hidden sm:block pb-3">
