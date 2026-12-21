@@ -45,6 +45,24 @@ export const subscriptionIncluded = [
   { title: 'Payroll calculation', desc: 'Salaries calculated accurately every month, ready to pay.' },
 ]
 
+// Starting-price terms shown in the "What's included" section: the first two
+// months are a trial period at the plan's starting price, then pricing
+// follows real effort and only changes with notice and the client's consent.
+export const subscriptionPriceSteps = [
+  {
+    label: 'First 2 months \u00b7 trial period',
+    desc: 'You pay your plan\u2019s starting price \u2014 fixed for both months.',
+  },
+  {
+    label: 'After the trial',
+    desc: 'Your price is based on the effort your accounting takes \u2014 it can go up or down from your trial plan.',
+  },
+  {
+    label: 'As your business grows',
+    desc: 'Your subscription price can change with the workload \u2014 never without advance notice, and only after you confirm it.',
+  },
+]
+
 // Optional add-ons a business can attach to its subscription (script §2).
 // `price` is the starting (base) price; `unit` is the billing period.
 export const subscriptionAddons = [
