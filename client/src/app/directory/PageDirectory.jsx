@@ -18,6 +18,7 @@ const groups = [
     ['Designer & editor fixed plans', '/customers/designer-editor-subscription-explainer/', 'The fixed-plan creative subscription explainer.'],
     ['Accountant subscription', '/customers/accountant-subscription-overview/', 'Accounting support for your business.'],
     ['Accountant subscription explainer', '/customers/accountant-subscription-explainer/', 'How accounting subscriptions work and plan selection.'],
+    ['Annual compliance packages', '/customers/annual-compliance-packages/', 'One-year GST, tax and ROC packages by business type.'],
     ['Business collaboration program', '/customers/business-collaboration-program/', 'The business collaboration offer.'],
     ['Pricing', '/pricing/', 'Service options and subscription pricing.'],
   ] },
