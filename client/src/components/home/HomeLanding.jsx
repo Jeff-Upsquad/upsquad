@@ -34,9 +34,13 @@ const ICONS = {
 const ic = (name, size = 20, sw = 1.6) => React.createElement('svg', { viewBox: '0 0 24 24', width: size, height: size, fill: 'none', stroke: 'currentColor', strokeWidth: sw, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, dangerouslySetInnerHTML: { __html: ICONS[name] } });
 
 const ROLES = ['Accountant', 'Social media manager', 'Ads specialist', 'Graphic designer', 'Video editor', 'HR & payroll', 'Sales rep', 'Content writer', 'Bookkeeper', 'Community manager'];
-const CYCLE = ['accountant', 'designer', 'video editor', 'sales rep', 'HR manager', 'social manager'];
+const CYCLE = ['content squad', 'marketing squad', 'accounts squad', 'tech squad'];
 const INNER = ['Accountant', 'Designer', 'Video editor', 'Sales rep'];
-const OUTER = ['Social manager', 'HR lead', 'Bookkeeper', 'Content writer', 'Ads specialist', 'Support rep'];
+// Hero orbit: the squads a business subscribes to. `soon` mirrors data/squads.js.
+const OUTER = [
+  { label: 'Content', icon: 'content' }, { label: 'Marketing', icon: 'marketing' }, { label: 'Legal', icon: 'legal', soon: true },
+  { label: 'Accounts', icon: 'finance' }, { label: 'Tech', icon: 'tech' }, { label: 'Hiring & HR', icon: 'hire', soon: true },
+];
 
 const STAGES = [
   { n: '01', title: 'Your team member leads', text: 'Your accountant, designer or video editor sets the brief and the standard. The work starts with a person.', label: 'stage 1 · they lead', tag: 'Sets the brief' },
@@ -167,14 +171,14 @@ export default class HomeLanding extends React.Component {
     });
     const showMarquee = this.props.showMarquee ?? true;
     return {
-      heroLine: this.props.heroLine ?? 'Humans and AI, working together.',
+      heroLine: this.props.heroLine ?? 'with our specially designed squads.',
       navClass: 'hm-nav' + (this.state.navCondensed ? ' is-condensed' : ''),
       signupHref: SQUADHIRE_SIGNUP.business,
       showMarquee,
       role: CYCLE[this.state.roleI], roleKey: 'r' + this.state.roleI,
       orbitRef: this.orbitRef, orbitScale: this.state.orbitScale,
       orbitInner: INNER.map((label, i) => ({ label, a: tf(i, INNER.length) })),
-      orbitOuter: OUTER.map((label, i) => ({ label, a: tf(i, OUTER.length) })),
+      orbitOuter: OUTER.map((s, i) => ({ label: s.label, icon: ic(s.icon, 15), tag: s.soon ? 'Soon' : 'Monthly', tagFg: s.soon ? '#5b5b66' : '#0b0b10', tagBg: s.soon ? 'rgba(10,10,20,.05)' : '#ffff99', a: tf(i, OUTER.length) })),
       botIcon: ic('bot', 14), personIcon: ic('person', 14), personIconLg: ic('person', 28),
       marquee: [...ROLES, ...ROLES],
       stageSecs: this.stageSecs(),

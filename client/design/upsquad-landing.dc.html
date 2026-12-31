@@ -101,15 +101,19 @@ a:hover{color:#0a7fae}
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
     </a>
     <h1 style="margin:0 auto;max-width:1000px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:650;font-size:clamp(44px,8vw,96px);line-height:.98;letter-spacing:-.04em;color:#0b0b10">
-      <span style="display:inline-block;overflow:hidden;padding-bottom:.08em;vertical-align:top"><span style="display:inline-block;animation:pl-rise .9s cubic-bezier(.22,1,.36,1) .05s both">Superpowered</span></span>
-      <span style="display:inline-block;overflow:hidden;padding-bottom:.08em;vertical-align:top"><span style="display:inline-block;animation:pl-rise .9s cubic-bezier(.22,1,.36,1) .14s both">humans.</span></span>
+      <span style="display:inline-block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.06em;vertical-align:top"><span style="display:inline-block;animation:pl-rise .9s cubic-bezier(.22,1,.36,1) .05s both">Run</span></span>
+      <span style="display:inline-block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.06em;vertical-align:top"><span style="display:inline-block;animation:pl-rise .9s cubic-bezier(.22,1,.36,1) .11s both">your</span></span>
+      <span style="display:inline-block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.06em;vertical-align:top"><span style="display:inline-block;animation:pl-rise .9s cubic-bezier(.22,1,.36,1) .17s both">business</span></span>
       <br>
-      <span style="display:inline-block;overflow:hidden;padding-bottom:.08em;vertical-align:top;font-family:'Shantell Sans',cursive;font-weight:500;letter-spacing:-.02em;font-size:.78em;line-height:1.18"><span style="display:inline-block;padding-right:8px;animation:pl-rise .9s cubic-bezier(.22,1,.36,1) .4s both;background:linear-gradient(100deg,#8a7600 10%,#0b0b10 50%,#0a7fae 90%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent">{{ heroLine }}</span></span>
+      <span style="display:inline-block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.06em;vertical-align:top"><span style="display:inline-block;animation:pl-rise .9s cubic-bezier(.22,1,.36,1) .26s both">on</span></span>
+      <span style="display:inline-block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.06em;vertical-align:top"><span style="display:inline-block;animation:pl-rise .9s cubic-bezier(.22,1,.36,1) .32s both;padding:0 .06em;margin:0 -.02em;background:linear-gradient(transparent 58%,#ffff99 58%,#ffff99 92%,transparent 92%)">subscription</span></span>
+      <br>
+      <span style="display:inline-block;overflow:hidden;padding:.12em 0 .08em;vertical-align:top;font-family:'Shantell Sans',cursive;font-weight:500;letter-spacing:-.02em;font-size:.58em;line-height:1.18"><span style="display:inline-block;padding-right:8px;text-wrap:balance;animation:pl-rise .9s cubic-bezier(.22,1,.36,1) .5s both;background:linear-gradient(100deg,#8a7600 10%,#0b0b10 50%,#0a7fae 90%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent">{{ heroLine }}</span></span>
     </h1>
     <p style="margin:32px auto 0;max-width:680px;font-size:clamp(17px,1.6vw,20px);line-height:1.6;color:#5b5b66;text-wrap:pretty;animation:pl-fade .8s cubic-bezier(.22,1,.36,1) .9s both">
-      <span style="display:block;text-wrap:balance">We don’t use AI to replace your people. upsquad builds systems and software that give every person on your team super&#160;powers. Your</span>
+      <span style="display:block;text-wrap:balance">Subscribe to a ready-made team of vetted people, built around what your business needs. Your</span>
       <span style="position:relative;display:block;height:1.6em;overflow:hidden;margin:6px 0"><span key="{{ roleKey }}" style="display:inline-block;white-space:nowrap;font-size:1.2em;line-height:1.3333;font-weight:500;color:#0b0b10;animation:pl-role .5s cubic-bezier(.22,1,.36,1) both">{{ role }}</span></span>
-      <span style="display:block;text-wrap:balance">stays in charge, with AI working at their side.</span>
+      <span style="display:block;text-wrap:balance">gets to work for one flat monthly fee. Pause or cancel anytime.</span>
     </p>
     <div style="margin-top:40px;display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:12px 14px;animation:pl-fade .8s cubic-bezier(.22,1,.36,1) 1.05s both">
       <a href="{{ signupHref }}" style="display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 24px;font-size:15px;font-weight:500;color:#000;background:#ffff99;box-shadow:0 10px 24px -12px rgba(138,118,0,.6)">Sign Up <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
@@ -121,7 +125,7 @@ a:hover{color:#0a7fae}
     </div>
   </div>
 
-  <!-- Orbit: one human at the center, AI and teammates in orbit -->
+  <!-- Orbit: the business at the center, its people inside, the squads it subscribes to outside -->
   <div ref="{{ orbitRef }}" style="position:relative;z-index:2;margin:24px auto 0;width:100%;max-width:760px;aspect-ratio:1/1">
     <div style="position:absolute;left:50%;top:50%;width:740px;height:740px;transform:translate(-50%,-50%) scale({{ orbitScale }})">
       <div style="position:absolute;inset:18%;border-radius:999px;filter:blur(48px);background:radial-gradient(circle,rgba(214,186,0,.18),rgba(20,160,214,.14) 50%,transparent 70%)"></div>
@@ -131,7 +135,7 @@ a:hover{color:#0a7fae}
           <div style="position:absolute;left:50%;top:50%;--a:{{ o.a }};--r:150px;--d:1;animation:pl-orbit 48s linear infinite">
             <div>
               <div style="transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;border-radius:999px;padding:6px 12px 6px 6px;font-size:12px;background:rgba(255,255,255,.85);border:1px solid rgba(10,10,20,.08);backdrop-filter:blur(16px)">
-                <span style="display:flex"><span style="width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;background:#ffff99;border-radius:999px;color:#000;box-shadow:0 0 0 2px #fff">{{ personIcon }}</span><span style="width:24px;height:24px;margin-left:-6px;display:inline-flex;align-items:center;justify-content:center;background:#8fe3ff;border-radius:30%;color:#000;box-shadow:0 0 0 2px #fff">{{ botIcon }}</span></span>{{ o.label }}
+                <span style="display:flex"><span style="width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;background:#ffff99;border-radius:999px;color:#000;box-shadow:0 0 0 2px #fff">{{ personIcon }}</span></span>{{ o.label }}
               </div>
             </div>
           </div>
@@ -142,9 +146,9 @@ a:hover{color:#0a7fae}
         <sc-for list="{{ orbitOuter }}" as="o" hint-placeholder-count="6">
           <div style="position:absolute;left:50%;top:50%;--a:{{ o.a }};--r:290px;--d:-1;animation:pl-orbit 80s linear infinite">
             <div>
-              <div style="transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;border-radius:999px;padding:6px 12px 6px 6px;font-size:12px;background:rgba(255,255,255,.78);border:1px solid rgba(10,10,20,.08);backdrop-filter:blur(16px)">
-                <span style="width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;background:#ffff99;border-radius:999px;color:#000;box-shadow:0 0 0 3px rgba(214,186,0,.12)">{{ personIcon }}</span>{{ o.label }}
-                <span style="font-family:'Sometype Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:#0a7fae;background:rgba(20,160,214,.08);border:1px solid rgba(20,160,214,.2);border-radius:999px;padding:1px 6px">+ AI</span>
+              <div style="transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;white-space:nowrap;border-radius:999px;padding:7px 12px 7px 7px;font-size:13.5px;font-weight:500;color:#0b0b10;background:rgba(255,255,255,.9);border:1px solid rgba(10,10,20,.08);backdrop-filter:blur(16px)">
+                <span style="width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;background:#0b0b10;border-radius:10px;color:#fff">{{ o.icon }}</span>{{ o.label }}
+                <span style="font-family:'Sometype Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:500;color:{{ o.tagFg }};background:{{ o.tagBg }};border-radius:999px;padding:2px 7px">{{ o.tag }}</span>
               </div>
             </div>
           </div>
@@ -155,16 +159,16 @@ a:hover{color:#0a7fae}
           <span style="position:relative;width:48px;height:48px;border-radius:15px;background:#0b0b10;color:#fbfbf8;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px -10px rgba(10,10,20,.5)">{{ hubIcon }}<span style="position:absolute;right:-4px;top:-4px;width:12px;height:12px;border-radius:999px;background:#13a35a;border:2px solid #fff"></span></span>
           <div>
             <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:18px;line-height:1.1;letter-spacing:-.03em;color:#0b0b10">Your business</div>
-            <div style="margin-top:3px;font-size:12px;color:#5b5b66">Superpowered by AI + humans</div>
+            <div style="margin-top:3px;font-size:12px;color:#5b5b66">Running on subscription</div>
           </div>
           <div style="display:flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px 3px 4px;background:rgba(10,10,20,.04);border:1px solid rgba(10,10,20,.08)">
             <span style="display:flex">
               <span style="width:18px;height:18px;border-radius:999px;background:#ffff99;box-shadow:0 0 0 2px #fff"></span>
-              <span style="width:18px;height:18px;margin-left:-5px;border-radius:30%;background:#8fe3ff;box-shadow:0 0 0 2px #fff"></span>
+              <span style="width:18px;height:18px;margin-left:-5px;border-radius:999px;background:#0b0b10;box-shadow:0 0 0 2px #fff"></span>
               <span style="width:18px;height:18px;margin-left:-5px;border-radius:999px;background:#ffff99;box-shadow:0 0 0 2px #fff"></span>
-              <span style="width:18px;height:18px;margin-left:-5px;border-radius:30%;background:#8fe3ff;box-shadow:0 0 0 2px #fff"></span>
+              <span style="width:18px;height:18px;margin-left:-5px;border-radius:999px;background:#0b0b10;box-shadow:0 0 0 2px #fff"></span>
             </span>
-            <span style="font-family:'Sometype Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:#0b0b10">Team + AI</span>
+            <span style="font-family:'Sometype Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.06em;color:#0b0b10">Your squads</span>
           </div>
         </div>
       </div>
@@ -789,7 +793,7 @@ a:hover{color:#0a7fae}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;heroLine&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Humans and AI, working together.&quot;,&quot;AI that gives people super powers.&quot;,&quot;Not replaced. Superpowered.&quot;],&quot;default&quot;:&quot;Humans and AI, working together.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;showMarquee&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;autoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;heroLine&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;with our specially designed squads.&quot;,&quot;Humans and AI, working together.&quot;,&quot;AI that gives people super powers.&quot;,&quot;Not replaced. Superpowered.&quot;],&quot;default&quot;:&quot;with our specially designed squads.&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Hero&quot;},&quot;showMarquee&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;},&quot;autoplay&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;}}">
 const ICONS = {
   spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
   person: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1.2-3.6 4-5.5 7-5.5s5.8 1.9 7 5.5"/>',
@@ -815,9 +819,13 @@ const ICONS = {
 const ic = (name, size = 20, sw = 1.6) => React.createElement('svg', { viewBox: '0 0 24 24', width: size, height: size, fill: 'none', stroke: 'currentColor', strokeWidth: sw, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true, dangerouslySetInnerHTML: { __html: ICONS[name] } });
 
 const ROLES = ['Accountant', 'Social media manager', 'Ads specialist', 'Graphic designer', 'Video editor', 'HR & payroll', 'Sales rep', 'Content writer', 'Bookkeeper', 'Community manager'];
-const CYCLE = ['accountant', 'designer', 'video editor', 'sales rep', 'HR manager', 'social manager'];
+const CYCLE = ['content squad', 'marketing squad', 'accounts squad', 'tech squad'];
 const INNER = ['Accountant', 'Designer', 'Video editor', 'Sales rep'];
-const OUTER = ['Social manager', 'HR lead', 'Bookkeeper', 'Content writer', 'Ads specialist', 'Support rep'];
+// Hero orbit: the squads a business subscribes to. `soon` mirrors data/squads.js.
+const OUTER = [
+  { label: 'Content', icon: 'content' }, { label: 'Marketing', icon: 'marketing' }, { label: 'Legal', icon: 'legal', soon: true },
+  { label: 'Accounts', icon: 'finance' }, { label: 'Tech', icon: 'tech' }, { label: 'Hiring & HR', icon: 'hire', soon: true },
+];
 
 const STAGES = [
   { n: '01', title: 'Your team member leads', text: 'Your accountant, designer or video editor sets the brief and the standard. The work starts with a person.', label: 'stage 1 · they lead', tag: 'Sets the brief' },
@@ -946,13 +954,13 @@ class Component extends DCLogic {
     });
     const showMarquee = this.props.showMarquee ?? true;
     return {
-      heroLine: this.props.heroLine ?? 'Humans and AI, working together.',
+      heroLine: this.props.heroLine ?? 'with our specially designed squads.',
       navClass: 'hm-nav' + (this.state.navCondensed ? ' is-condensed' : ''),
       showMarquee,
       role: CYCLE[this.state.roleI], roleKey: 'r' + this.state.roleI,
       orbitRef: this.orbitRef, orbitScale: this.state.orbitScale,
       orbitInner: INNER.map((label, i) => ({ label, a: tf(i, INNER.length) })),
-      orbitOuter: OUTER.map((label, i) => ({ label, a: tf(i, OUTER.length) })),
+      orbitOuter: OUTER.map((s, i) => ({ label: s.label, icon: ic(s.icon, 15), tag: s.soon ? 'Soon' : 'Monthly', tagFg: s.soon ? '#5b5b66' : '#0b0b10', tagBg: s.soon ? 'rgba(10,10,20,.05)' : '#ffff99', a: tf(i, OUTER.length) })),
       botIcon: ic('bot', 14), personIcon: ic('person', 14), personIconLg: ic('person', 28),
       marquee: [...ROLES, ...ROLES],
       stageSecs: this.stageSecs(),
